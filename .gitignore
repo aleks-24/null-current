@@ -1,0 +1,13 @@
+.env
+secrets/
+backup/
+state/
+__pycache__/
+*.pyc
+*.gpg
+*.sqlite*
+*.pem
+*.key
+*.dump
+paperclip.tar
+release.txt

@@ -1,0 +1,59 @@
+{
+	admin off
+	auto_https off
+	persist_config off
+}
+
+(paperclip_headers) {
+	header_up -Cf-Access-Jwt-Assertion
+	header_up -Cf-Access-Authenticated-User-Email
+	header_up -Cf-Connecting-IP
+	header_down -Server
+	header_down Cache-Control "private, no-store"
+}
+
+:{$NC_PROXY_PORT:8080} {
+	bind {$NC_PROXY_INTERFACE:0.0.0.0}
+	@office path /office /office/
+	@public host {$NC_PROXY_PUBLIC_HOST:office.nullcurrent.com}
+	@local host localhost 127.0.0.1
+	@unknown not host {$NC_PROXY_PUBLIC_HOST:office.nullcurrent.com} localhost 127.0.0.1
+
+	header {
+		-Server
+		Cache-Control "private, no-store"
+		Referrer-Policy "no-referrer"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+	}
+	header @public Strict-Transport-Security "max-age=31536000"
+
+	route {
+		respond @unknown 421
+
+		handle @office {
+			root * "{$NC_OFFICE_ROOT:/srv/office}"
+			header Content-Security-Policy "default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+			rewrite * /index.html
+			file_server
+		}
+
+		handle_path /office/assets/* {
+			root * "{$NC_OFFICE_ROOT:/srv/office}/assets"
+			file_server
+		}
+
+		handle @local {
+			reverse_proxy {$NC_PROXY_UPSTREAM:paperclip:3100} {
+				import paperclip_headers
+			}
+		}
+
+		handle {
+			reverse_proxy {$NC_PROXY_UPSTREAM:paperclip:3100} {
+				import paperclip_headers
+				header_up X-Forwarded-Proto https
+			}
+		}
+	}
+}
