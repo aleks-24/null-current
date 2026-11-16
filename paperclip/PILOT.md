@@ -11,7 +11,7 @@ Each handoff lists the Paperclip task, owner, acceptance criteria, evidence, art
 
 ## First task · The Workshop
 
-Build a public index of Null Current’s projects, starting with the dashboard itself. Builder owns the implementation. Independent Reviewer checks the artifact and Soul reviews it against the approved identity. The founder reviews the result before public release.
+Build a public index of Null Current’s projects, starting with the dashboard itself. Explorer owns the visual direction, Builder implements it, and Independent Reviewer checks the artifact. The founder reviews the result before public release.
 
 - List each project cleared for publication with its name, purpose and current status. The Workshop must appear in its own index.
 - Keep the index usable on a phone and with a keyboard. Use real project information and link to evidence when available.
@@ -22,6 +22,6 @@ Build a public index of Null Current’s projects, starting with the dashboard i
 
 The first preview was built by Codex. Treat it as the starting artifact for independent review. The founder wants the company to decide what to change before Builder revises it.
 
-- **Soul** reviews how the approved texture and identity work together. The founder sees the current hero as a raw image placed on the page. Return a concrete visual direction and explain how it would work on desktop and mobile.
+- **Explorer** proposes the visual direction from the [Workshop design brief](workshop-design.md) and the founder’s references.
 - **Independent Reviewer** evaluates what a visitor can learn from a project entry. Propose which details belong in the index and which belong in a project view. Identify useful fields that can be backed by evidence, including for the Workshop itself.
 - **CEO** reads both independent findings before deciding the revision scope. Builder implements that direction. Keep fundraising as a future release.
