@@ -1,0 +1,133 @@
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("assets/instrument-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --petrol: #062e2d;
+  --light-petrol: #164a48;
+  --cream: #f1ebde;
+  --seafoam: #a4c6bc;
+  --salmon: #d78b78;
+  --gutter: clamp(1.25rem, 5.5vw, 6rem);
+  --max-width: 96rem;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  background: var(--petrol);
+  color: var(--cream);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 0; }
+a { color: inherit; text-underline-offset: .3em; }
+a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+.masthead, .hero, .project-inner, .footer {
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.masthead, .footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  min-height: 5rem;
+  font-size: .9rem;
+}
+
+.masthead { background: var(--petrol); }
+.masthead a, .footer a { display: inline-flex; align-items: center; gap: .6em; min-height: 2.75rem; }
+.wordmark img { display: block; max-width: 100%; height: auto; }
+.masthead nav a, .footer a { text-decoration-color: var(--seafoam); }
+.masthead nav a:hover, .footer a:hover { color: var(--seafoam); }
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 1.25fr);
+  align-items: end;
+  padding-block: clamp(2.5rem, 6vw, 6rem) clamp(3.25rem, 6vw, 6.5rem);
+}
+
+.hero-copy { position: relative; z-index: 1; }
+.hero h1 {
+  margin: 0;
+  font-size: clamp(4.5rem, 10.6vw, 10.5rem);
+  font-weight: 650;
+  letter-spacing: -.07em;
+  line-height: .83;
+}
+
+.hero h1 span { color: var(--salmon); }
+.hero p {
+  max-width: 21rem;
+  margin-block: clamp(1.5rem, 3vw, 3rem) 0;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  line-height: 1.35;
+  color: var(--seafoam);
+}
+
+.hero-art {
+  min-height: clamp(22rem, 34vw, 34rem);
+  background: linear-gradient(90deg, var(--petrol), transparent 45%),
+    var(--light-petrol) url("assets/marble.jpg") 49% center / cover;
+}
+
+.projects { background: var(--cream); color: var(--petrol); }
+.project-inner { padding-block: clamp(2.75rem, 5vw, 5rem); }
+.project-inner h2 {
+  margin: 0 0 clamp(1.3rem, 2.8vw, 2.6rem);
+  font-size: clamp(1.35rem, 2.4vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -.035em;
+}
+
+.project-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--light-petrol); }
+.project-list li { border-bottom: 1px solid var(--light-petrol); }
+
+summary {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) 2.75rem;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 1.5rem;
+  cursor: pointer;
+  list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+summary:hover .project-name { text-decoration: underline; text-underline-offset: .16em; }
+.project-name { font-size: clamp(1.6rem, 3vw, 3rem); line-height: 1.05; font-weight: 600; letter-spacing: -.055em; }
+.project-category, .project-status { color: var(--light-petrol); font-size: .9rem; }
+.project-status { display: inline-flex; align-items: center; gap: .55rem; }
+.project-status::before { content: ""; flex: 0 0 .5rem; height: .5rem; border-radius: 50%; background: var(--salmon); }
+.project-toggle {
+  display: grid;
+  width: 2.75rem;
+  aspect-ratio: 1;
+  place-items: center;
+  justify-self: end;
+  border: 1px solid var(--light-petrol);
+  border-radius: 50%;
+}
+.project-toggle::before { content: "+"; font-size: 1.35rem; line-height: 1; }
+details[open] .project-toggle::before { content: "−"; }
+.project-description { max-width: 35rem; padding-block: .25rem 1.75rem; }
+.project-description p { margin: 0; font-size: 1rem; line-height: 1.5; }
+.footer { color: var(--seafoam); }
+
+@media (max-width: 48rem) {
+  .masthead, .footer { min-height: 4.25rem; }
+  .hero { display: block; }
+  .hero h1 { font-size: clamp(3.4rem, 13.4vw, 6.5rem); }
+  .hero p { margin-block-end: 1.75rem; }
+  .hero-art {
+    min-height: clamp(12rem, 48vw, 21rem);
+    margin-inline-start: 1rem;
+    background: var(--light-petrol) url("assets/marble.jpg") center / cover;
+  }
+  summary { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 2.75rem; gap: .6rem; }
+  .project-name { grid-column: 1 / 3; }
+  .project-toggle { grid-column: 3; grid-row: 1 / 3; }
+}
