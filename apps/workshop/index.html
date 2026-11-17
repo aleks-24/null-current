@@ -4,11 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#062e2d">
-    <meta name="description" content="Explore the public projects in development at Null Current, an independent software studio.">
+    <meta name="description" content="The Workshop is Null Current's public project index — what each project does and where it stands.">
     <title>The Workshop — Null Current</title>
     <link rel="stylesheet" href="workshop.css">
   </head>
   <body>
+    <a class="skip-link" href="#projects">Skip to project index</a>
     <header class="masthead">
       <a class="wordmark" href="./"><img src="assets/wordmark.svg" width="138" height="39" alt="Null Current home"></a>
       <nav aria-label="Main navigation">
@@ -17,30 +18,28 @@
     </header>
     <main>
       <section class="hero" aria-labelledby="page-title">
-        <div class="hero-copy">
-          <h1 id="page-title">The<br>Workshop<span aria-hidden="true">.</span></h1>
-          <p>Projects from Null Current, an independent software studio.</p>
-        </div>
         <div class="hero-art" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <p class="hero-label">Null Current / The Workshop</p>
+          <h1 id="page-title">The<br>Workshop<span aria-hidden="true">.</span></h1>
+          <p class="hero-sub">A public project index from Null Current, an independent software studio. Each project states what it does and where it stands.</p>
+          <p class="hero-status"><span class="status-dot" aria-hidden="true"></span>Status: in development</p>
+        </div>
       </section>
       <section class="projects" id="projects" aria-labelledby="project-index">
         <div class="project-inner">
-          <h2 id="project-index">Project index</h2>
-          <ul class="project-list">
-            <li>
-              <details id="the-workshop">
-                <summary>
-                  <span class="project-name">The Workshop</span>
-                  <span class="project-category">Public dashboard</span>
-                  <span class="project-status">In development</span>
-                  <span class="project-toggle" aria-hidden="true"></span>
-                </summary>
-                <div class="project-description">
-                  <p>This dashboard is the first Null Current project in the index. It gives each project a place to explain what it does and show where it stands.</p>
-                </div>
-              </details>
-            </li>
-          </ul>
+          <h2 id="project-index" class="kicker">Project index</h2>
+          <article class="project" id="the-workshop">
+            <header class="project-head">
+              <h3 class="project-name">The Workshop</h3>
+              <p class="project-category">Public dashboard</p>
+              <p class="project-status"><span class="status-dot" aria-hidden="true"></span>In development</p>
+            </header>
+            <div class="project-body">
+              <p>The Workshop is Null Current's public project index. It gives each project one place to explain what it does and show where it stands, open to anyone, before a project is finished.</p>
+              <p>This page is the Workshop's own entry in the index and its first public surface. More projects join the index as they reach the point where their purpose and status are stable enough to state plainly.</p>
+            </div>
+          </article>
         </div>
       </section>
     </main>
