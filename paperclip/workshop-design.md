@@ -6,3 +6,5 @@ Explorer owns the proposal. Use the founder’s [Figma brand guidelines](https:/
 - Use the type roles in the reference. Neue Montreal is display, IBM Plex Mono is for labels, and Inter is for body. Confirm the Neue Montreal web license before distributing font files.
 - Use only real projects and navigation destinations. The example app and menu items in the visual reference illustrate the brand. The Workshop is the first confirmed public project.
 - Coordinate with Independent Reviewer on the information each project needs. Give Builder the design direction with concrete layout and asset instructions after review.
+
+The Workshop release candidate uses petrol `#0E2F2E`, teal `#2D6B69`, cream `#EDE9DE`, salmon `#D98872` and ink `#0A1A1A`. Use cream or salmon text on petrol and reserve teal text for cream surfaces. The candidate uses the existing licensed Instrument Sans and a system monospace. The founder's marble and grain files are local decorative assets.

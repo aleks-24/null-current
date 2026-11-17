@@ -6,11 +6,11 @@
 }
 
 :root {
-  --petrol: #062e2d;
-  --light-petrol: #164a48;
-  --cream: #f1ebde;
-  --seafoam: #a4c6bc;
-  --salmon: #d78b78;
+  --petrol: #0e2f2e;
+  --teal: #2d6b69;
+  --cream: #ede9de;
+  --ink: #0a1a1a;
+  --salmon: #d98872;
   --gutter: clamp(1.25rem, 5.5vw, 6rem);
   --max-width: 96rem;
   --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
@@ -22,14 +22,17 @@
 * { box-sizing: border-box; }
 body { margin: 0; min-width: 0; }
 a { color: inherit; text-underline-offset: .3em; }
-a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 
 .skip-link {
   position: absolute;
   left: var(--gutter);
   top: .5rem;
   z-index: 3;
-  padding: .6em 1em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 1em;
   background: var(--cream);
   color: var(--petrol);
   font-family: var(--mono);
@@ -54,10 +57,10 @@ a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outlin
 }
 
 .masthead { background: var(--petrol); position: relative; z-index: 2; }
-.masthead a, .footer a { display: inline-flex; align-items: center; gap: .6em; min-height: 2.75rem; }
+.masthead a, .footer a { display: inline-flex; align-items: center; gap: .6em; min-width: 44px; min-height: 44px; }
 .wordmark img { display: block; max-width: 100%; height: auto; }
-.masthead nav a, .footer a { font-family: var(--mono); font-size: .82rem; text-decoration-color: var(--seafoam); }
-.masthead nav a:hover, .footer a:hover { color: var(--seafoam); }
+.masthead nav a, .footer a { font-family: var(--mono); font-size: .82rem; text-decoration-color: var(--salmon); }
+.masthead nav a:hover, .footer a:hover { color: var(--salmon); }
 
 /* Full-bleed petrol hero; the marble flow dissolves into the page. */
 .hero {
@@ -74,26 +77,21 @@ a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outlin
   inset: 0;
   z-index: 0;
   background:
-    linear-gradient(90deg, var(--petrol) 12%, rgb(6 46 45 / 55%) 42%, rgb(6 46 45 / 12%) 70%, rgb(6 46 45 / 55%) 96%, var(--petrol)),
-    linear-gradient(180deg, var(--petrol) 0%, rgb(6 46 45 / 40%) 26%, rgb(6 46 45 / 0%) 55%, rgb(6 46 45 / 78%) 88%, var(--petrol)),
+    linear-gradient(90deg, var(--petrol) 12%, rgb(14 47 46 / 88%) 42%, rgb(14 47 46 / 15%) 73%, rgb(14 47 46 / 55%) 96%, var(--petrol)),
+    linear-gradient(180deg, var(--petrol) 0%, rgb(14 47 46 / 40%) 26%, rgb(14 47 46 / 0%) 55%, rgb(14 47 46 / 78%) 88%, var(--petrol)),
     url("assets/marble.jpg") 62% 64% / 150% auto no-repeat;
 }
 .hero-art::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(120% 90% at 78% 45%, rgb(240 235 222 / 14%), transparent 55%);
+  background: url("assets/grain.png") repeat;
+  mix-blend-mode: soft-light;
+  opacity: .07;
+  pointer-events: none;
 }
 
 .hero-copy { position: relative; z-index: 1; }
-
-.hero-label {
-  margin: 0 0 clamp(1.25rem, 3vw, 2.5rem);
-  font-family: var(--mono);
-  font-size: .8rem;
-  letter-spacing: .08em;
-  color: var(--seafoam);
-}
 
 .hero h1 {
   margin: 0;
@@ -110,23 +108,12 @@ a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outlin
   margin-block: clamp(1.5rem, 3vw, 3rem) 0;
   font-size: clamp(1.05rem, 2vw, 1.35rem);
   line-height: 1.35;
-  color: var(--seafoam);
-}
-
-.hero-status {
-  display: inline-flex;
-  align-items: center;
-  gap: .55rem;
-  margin-block-start: clamp(1.25rem, 2.5vw, 2rem);
-  font-family: var(--mono);
-  font-size: .8rem;
-  letter-spacing: .06em;
   color: var(--cream);
 }
 
 .status-dot { flex: 0 0 .5rem; height: .5rem; border-radius: 50%; background: var(--salmon); }
 
-.projects { background: var(--cream); color: var(--petrol); }
+.projects { background: var(--cream); color: var(--ink); }
 .project-inner { padding-block: clamp(2.75rem, 5vw, 5rem); }
 
 .kicker {
@@ -136,7 +123,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outlin
   font-weight: 400;
   letter-spacing: .12em;
   text-transform: uppercase;
-  color: var(--light-petrol);
+  color: var(--teal);
 }
 
 .project {
@@ -159,13 +146,17 @@ a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outlin
   letter-spacing: -.055em;
 }
 
-.project-category, .project-status { margin: 0; color: var(--light-petrol); font-size: .9rem; }
+.project-category, .project-status { margin: 0; color: var(--teal); font-size: .9rem; }
+.project-category { font-family: var(--mono); text-transform: uppercase; }
 .project-status { display: inline-flex; align-items: center; gap: .55rem; }
 
 .project-body { display: grid; gap: 1rem; max-width: 38rem; padding-block-start: clamp(1rem, 2vw, 1.75rem); }
 .project-body p { margin: 0; font-size: 1rem; line-height: 1.55; }
 
-.footer { background: var(--petrol); color: var(--seafoam); position: relative; z-index: 2; }
+.project-purpose { font-weight: 600; }
+
+.footer a { flex-shrink: 0; }
+.footer { background: var(--petrol); color: var(--cream); position: relative; z-index: 2; }
 
 @media (max-width: 48rem) {
   .masthead, .footer { min-height: 4.25rem; }
@@ -174,7 +165,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outlin
   .hero-sub { margin-block-end: .25rem; }
   .hero-art {
     background:
-      linear-gradient(180deg, var(--petrol) 0%, rgb(6 46 45 / 55%) 30%, rgb(6 46 45 / 8%) 60%, rgb(6 46 45 / 82%) 86%, var(--petrol)),
+      linear-gradient(180deg, var(--petrol) 0%, rgb(14 47 46 / 20%) 24%, rgb(14 47 46 / 78%) 54%, var(--petrol) 93%),
       url("assets/marble.jpg") 68% 70% / 190% auto no-repeat;
   }
   .project-head { grid-template-columns: minmax(0, 1fr) auto; }
