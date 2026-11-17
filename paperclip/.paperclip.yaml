@@ -1,0 +1,20 @@
+schema: paperclip/v1
+agents:
+  ceo:
+    runtime: {heartbeat: {enabled: false, maxConcurrentRuns: 1}}
+    permissions: {canCreateAgents: false, canCreateSkills: false}
+  explorer:
+    runtime: {heartbeat: {enabled: false, maxConcurrentRuns: 1}}
+    permissions: {canCreateAgents: false, canCreateSkills: false}
+  builder:
+    runtime: {heartbeat: {enabled: false, maxConcurrentRuns: 1}}
+    permissions: {canCreateAgents: false, canCreateSkills: false}
+  independent-reviewer:
+    runtime: {heartbeat: {enabled: false, maxConcurrentRuns: 1}}
+    permissions: {canCreateAgents: false, canCreateSkills: false}
+  soul:
+    runtime: {heartbeat: {enabled: false, maxConcurrentRuns: 1}}
+    permissions: {canCreateAgents: false, canCreateSkills: false}
+  architect:
+    runtime: {heartbeat: {enabled: false, maxConcurrentRuns: 1}}
+    permissions: {canCreateAgents: false, canCreateSkills: false}

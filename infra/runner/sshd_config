@@ -1,0 +1,22 @@
+Port 2222
+ListenAddress 0.0.0.0
+HostKey /run/secrets/runner_host_key
+AuthorizedKeysFile /run/secrets/runner_authorized_keys
+AllowUsers node
+PermitRootLogin no
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PubkeyAuthentication yes
+UsePAM no
+PermitUserEnvironment no
+PermitUserRC no
+X11Forwarding no
+AllowAgentForwarding no
+AllowTcpForwarding remote
+GatewayPorts no
+PermitTunnel no
+PrintMotd no
+PidFile /run/sshd.pid
+AcceptEnv LANG LC_*
+SetEnv HTTP_PROXY=http://agent-egress:3128 HTTPS_PROXY=http://agent-egress:3128 NO_PROXY=localhost,127.0.0.1,::1,paperclip
+Subsystem sftp internal-sftp

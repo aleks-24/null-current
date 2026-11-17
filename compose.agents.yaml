@@ -1,0 +1,60 @@
+# Optional isolated execution. Enabled by ops/enable-agents.sh.
+services:
+  paperclip:
+    networks: [agent_control]
+
+  agent-runner:
+    image: null-current-runner:2026.1106.0-2
+    build: ./infra/runner
+    restart: unless-stopped
+    depends_on: [agent-egress]
+    networks: [agent_control]
+    volumes: [agent_workspaces:/workspace]
+    secrets: [runner_host_key, runner_authorized_keys]
+    read_only: true
+    tmpfs: [/run, /tmp]
+    cap_drop: [ALL]
+    cap_add: [SETUID, SETGID, SYS_CHROOT, CHOWN, DAC_OVERRIDE]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 256
+    mem_limit: 3g
+    cpus: 2
+    logging:
+      driver: local
+      options: {max-size: "10m", max-file: "3"}
+    healthcheck:
+      test: [CMD, sh, -c, "test -s /run/sshd.pid && kill -0 $$(cat /run/sshd.pid)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  agent-egress:
+    image: ubuntu/squid@sha256:6a097f68bae708cedbabd6188d68c7e2e7a38cedd05a176e1cc0ba29e3bbe029
+    restart: unless-stopped
+    entrypoint: [squid, -N, -f, /etc/squid/squid.conf]
+    networks: [agent_control, agent_internet]
+    volumes: [./infra/runner/squid.conf:/etc/squid/squid.conf:ro]
+    read_only: true
+    tmpfs: [/tmp, /run, /var/log/squid, /var/spool/squid]
+    cap_drop: [ALL]
+    cap_add: [SETUID, SETGID, CHOWN, DAC_OVERRIDE]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 64
+    mem_limit: 192m
+    logging:
+      driver: local
+      options: {max-size: "5m", max-file: "2"}
+
+networks:
+  agent_control:
+    internal: true
+  agent_internet: {}
+
+volumes:
+  agent_workspaces: {}
+
+secrets:
+  runner_host_key:
+    file: ./secrets/runner_host_ed25519
+  runner_authorized_keys:
+    file: ./secrets/runner_client_ed25519.pub

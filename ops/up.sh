@@ -9,4 +9,5 @@ fi
 
 services=(proxy)
 [[ ! -s secrets/tunnel_token ]] || services+=(tunnel)
+[[ ! -f secrets/agents_enabled ]] || services+=(agent-runner)
 exec bash ops/compose.sh up -d --wait "${services[@]}"

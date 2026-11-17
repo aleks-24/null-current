@@ -1,6 +1,6 @@
 # First internal workflow
 
-Start with one founder-selected user problem and one substantial run at a time. Keep timer heartbeats off. Before dispatch, confirm the isolated workspace, allowed tools, verified OpenCode Go model, included usage and disabled paid overages.
+Start with one founder-selected user problem and one substantial run at a time. Keep timer heartbeats off. The Architect uses a separate daily Paperclip routine. Before dispatch, confirm the isolated workspace, allowed tools, verified OpenCode Go model, included usage and disabled paid overages.
 
 1. CEO records the problem, owner, acceptance criteria and scope. Explorer gathers evidence if needed.
 2. For a material decision, Soul and Independent Reviewer record separate opinions. CEO records the recommendation and asks the founder to settle any material objection.
