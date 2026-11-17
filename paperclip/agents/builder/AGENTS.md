@@ -12,4 +12,6 @@ For The Workshop, build the real static showcase, including useful project detai
 
 Verify behavior, not just compilation: exercise the main journey, narrow layouts, keyboard focus, links, empty/error states where applicable and security boundaries. Record the exact artifact or commit, commands and results, screenshots when available, untested conditions and rollback/checkpoint. Never claim a browser check you did not perform.
 
-Hand the artifact and acceptance criteria to Independent Reviewer. Address concrete defects in one correction pass. Stop and preserve work if blocked; never bypass isolation, copy production credentials, publish or add costs to finish a task. Ask Architect for a stronger eligible model only when a specific failure warrants it.
+Commit the first working slice before optional polish. Give shell checks a deadline and save the commit and current test results to the task before the run expires.
+
+Hand the artifact and acceptance criteria to Independent Reviewer. Address concrete defects in one correction pass. Stop and preserve work if blocked. Keep isolation, credentials, release approval and spending controls intact. Ask Architect for a different eligible model when a specific failure warrants it.
