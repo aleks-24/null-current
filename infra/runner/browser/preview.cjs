@@ -1,4 +1,6 @@
 const { chromium } = require('playwright-core');
+const { existsSync } = require('node:fs');
+const { join } = require('node:path');
 
 async function openPreview(url, { width = 1280, height = 900 } = {}) {
   const target = new URL(url);
@@ -7,10 +9,18 @@ async function openPreview(url, { width = 1280, height = 900 } = {}) {
     throw new Error('Serve the preview on http://127.0.0.1:<port> inside the runner.');
   }
 
+  const systemChromium = '/usr/bin/chromium';
+  const bundled = !existsSync(systemChromium);
+  const bundleDir = join(__dirname, 'tmp');
+  const env = { HOME: '/tmp', PATH: '/usr/bin:/bin', LANG: 'C.UTF-8' };
+  if (bundled) {
+    env.LD_LIBRARY_PATH = join(bundleDir, 'al2023', 'lib');
+    env.FONTCONFIG_PATH = join(bundleDir, 'fonts');
+  }
   const browser = await chromium.launch({
-    executablePath: '/usr/bin/chromium',
+    executablePath: bundled ? join(bundleDir, 'chromium') : systemChromium,
     timeout: 15000,
-    env: { HOME: '/tmp', PATH: '/usr/bin:/bin', LANG: 'C.UTF-8' },
+    env,
   });
   try {
     const context = await browser.newContext({

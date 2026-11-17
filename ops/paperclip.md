@@ -22,3 +22,5 @@ After moving the deployment, confirm the saved SSH environment probe and run an 
 ## Browser checks
 
 The runner includes Chromium and Playwright for local project previews. See [the browser quick start](../infra/runner/browser/README.md), also installed at `/opt/agent-browser/README.md`. The startup check verifies rendering, keyboard navigation and a screenshot as the agent account.
+
+The current runner also has a verified copy in `/workspace/.agent-browser`, with its own package lock and browser binaries in the runner volume. Use it if the image has not been rebuilt with Chromium.

@@ -20,3 +20,5 @@ verify().catch(error => { console.error(error); process.exitCode = 1; });
 ```
 
 Use a fresh session at each viewport. Keep previews and screenshots in the task workspace. The helper allows requests to the preview's own origin.
+
+On the runner with the unprivileged install, use `/workspace/.agent-browser/preview.cjs` in place of `/opt/agent-browser/preview.cjs`.
