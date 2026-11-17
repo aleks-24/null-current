@@ -18,3 +18,7 @@ Pair again after expiry, revocation or moving to another Windows account/machine
 Enable the runner from the server checkout with `bash ops/enable-agents.sh`. This creates dedicated SSH keys, starts the runner and proxy, and checks that the runner account lacks access to Office files and can reach OpenCode through the proxy. `bash ops/up.sh` includes the runner once enabled. Paperclip stores the SSH environment and uses a dedicated source workspace for The Workshop.
 
 After moving the deployment, confirm the saved SSH environment probe and run an adapter test before resuming work. The encrypted Office backup covers the server-side workspace and SSH keys. The runner's separate volume is for execution. Commit or save a verified artifact at every handoff so work can be recovered from outside that volume.
+
+## Browser checks
+
+The runner includes Chromium and Playwright for local project previews. See [the browser quick start](../infra/runner/browser/README.md), also installed at `/opt/agent-browser/README.md`. The startup check verifies rendering, keyboard navigation and a screenshot as the agent account.

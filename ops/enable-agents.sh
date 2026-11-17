@@ -41,6 +41,8 @@ runner_uid=$(ssh -F /dev/null -o BatchMode=yes -o ConnectTimeout=5 -o StrictHost
     -o UserKnownHostsFile="$known_hosts" -o IdentitiesOnly=yes -i secrets/runner_client_ed25519 \
     -p 2222 "node@$runner_ip" id -u)
 test "$runner_uid" = 10001
+bash ops/compose.sh -f compose.yaml -f compose.agents.yaml exec -T --user node agent-runner \
+    node /opt/agent-browser/smoke.cjs
 touch secrets/agents_enabled
 if [[ -d apps/workshop ]] && ! bash ops/compose.sh exec -T --user node paperclip test -d /paperclip/workspaces/workshop/.git; then
     # Only the product source and reviewed instructions enter the agent workspace.

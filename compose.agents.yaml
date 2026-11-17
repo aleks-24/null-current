@@ -4,7 +4,7 @@ services:
     networks: [agent_control]
 
   agent-runner:
-    image: null-current-runner:2026.1106.0-3
+    image: null-current-runner:2026.1106.0-4
     build: ./infra/runner
     restart: unless-stopped
     depends_on: [agent-egress]
