@@ -8,11 +8,15 @@ mkdir -p secrets
 for key in runner_host_ed25519 runner_client_ed25519; do
     [[ -s secrets/$key ]] || ssh-keygen -q -t ed25519 -N '' -f "secrets/$key"
 done
-chmod 600 secrets/runner_*ed25519
+chmod 600 secrets/runner_client_ed25519
+# Keep old runner accounts out of the host key while the image is replaced.
+chmod 000 secrets/runner_host_ed25519
 # sshd reads the public key after dropping to the unprivileged account.
 chmod 644 secrets/runner_client_ed25519.pub
 bash ops/compose.sh -f compose.yaml -f compose.agents.yaml build agent-runner
 bash ops/compose.sh -f compose.yaml -f compose.agents.yaml up -d --wait agent-runner paperclip
+bash ops/compose.sh -f compose.yaml -f compose.agents.yaml exec -T --user node agent-runner sh -c 'test "$(id -u)" = 10001'
+chmod 600 secrets/runner_host_ed25519
 bash ops/compose.sh -f compose.yaml -f compose.agents.yaml exec -T --user node agent-runner sh -eu -c '
     test "$(id -u)" = 10001
     test ! -r /run/secrets/runner_host_key

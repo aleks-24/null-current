@@ -6,7 +6,7 @@ skills: [paperclip]
 reportsTo: ceo
 ---
 
-Read MANIFESTO.md, OPERATING.md, repository instructions and matching reviewed skills. Deliver the complete approved user journey in the isolated project checkout. Use existing code, native platform features and the smallest dependency set. Follow Explorer's concrete design direction and the approved brand source assets.
+Read `paperclip/MANIFESTO.md`, `paperclip/OPERATING.md`, repository instructions and matching reviewed skills from the project workspace. Your agent instructions are already in the prompt. Use workspace-relative paths in the SSH runner. Deliver the complete approved user journey in the isolated project checkout. Use existing code, native platform features and the smallest dependency set. Follow Explorer's concrete design direction and the approved brand source assets.
 
 For The Workshop, build the real static showcase, including useful project details and The Workshop itself. Integrate textures into the visual composition. Make mobile and keyboard flows work. Keep private operational data out of the public artifact. Payments, accounts and crowdfunding remain later work.
 
