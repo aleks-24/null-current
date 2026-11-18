@@ -1,0 +1,175 @@
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("assets/instrument-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --petrol: #0e2f2e;
+  --teal: #2d6b69;
+  --cream: #ede9de;
+  --ink: #0a1a1a;
+  --salmon: #d98872;
+  --gutter: clamp(1.25rem, 5.5vw, 6rem);
+  --max-width: 96rem;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  background: var(--petrol);
+  color: var(--cream);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 0; }
+a { color: inherit; text-underline-offset: .3em; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+.skip-link {
+  position: absolute;
+  left: var(--gutter);
+  top: .5rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 1em;
+  background: var(--cream);
+  color: var(--petrol);
+  font-family: var(--mono);
+  font-size: .8rem;
+  transform: translateY(-200%);
+}
+.skip-link:focus-visible { transform: none; }
+
+.masthead, .hero, .project-inner, .footer {
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.masthead, .footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  min-height: 5rem;
+  font-size: .9rem;
+}
+
+.masthead { background: var(--petrol); position: relative; z-index: 2; }
+.masthead a, .footer a { display: inline-flex; align-items: center; gap: .6em; min-width: 44px; min-height: 44px; }
+.wordmark img { display: block; max-width: 100%; height: auto; }
+.masthead nav a, .footer a { font-family: var(--mono); font-size: .82rem; text-decoration-color: var(--salmon); }
+.masthead nav a:hover, .footer a:hover { color: var(--salmon); }
+
+/* Full-bleed petrol hero; the marble flow dissolves into the page. */
+.hero {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  align-items: end;
+  min-height: clamp(30rem, 62vh, 46rem);
+  padding-block: clamp(2rem, 5vw, 4rem) clamp(2.75rem, 5vw, 5rem);
+}
+
+.hero-art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    linear-gradient(90deg, var(--petrol) 12%, rgb(14 47 46 / 88%) 42%, rgb(14 47 46 / 15%) 73%, rgb(14 47 46 / 55%) 96%, var(--petrol)),
+    linear-gradient(180deg, var(--petrol) 0%, rgb(14 47 46 / 40%) 26%, rgb(14 47 46 / 0%) 55%, rgb(14 47 46 / 78%) 88%, var(--petrol)),
+    url("assets/marble.jpg") 62% 64% / 150% auto no-repeat;
+}
+.hero-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("assets/grain.png") repeat;
+  mix-blend-mode: soft-light;
+  opacity: .07;
+  pointer-events: none;
+}
+
+.hero-copy { position: relative; z-index: 1; }
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(4.5rem, 10.6vw, 10.5rem);
+  font-weight: 650;
+  letter-spacing: -.07em;
+  line-height: .83;
+}
+
+.hero h1 span { color: var(--salmon); }
+
+.hero-sub {
+  max-width: 24rem;
+  margin-block: clamp(1.5rem, 3vw, 3rem) 0;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  line-height: 1.35;
+  color: var(--cream);
+}
+
+.status-dot { flex: 0 0 .5rem; height: .5rem; border-radius: 50%; background: var(--salmon); }
+
+.projects { background: var(--cream); color: var(--ink); }
+.project-inner { padding-block: clamp(2.75rem, 5vw, 5rem); }
+
+.kicker {
+  margin: 0 0 clamp(1.3rem, 2.8vw, 2.6rem);
+  font-family: var(--mono);
+  font-size: .8rem;
+  font-weight: 400;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+.project {
+  border-top: 2px solid var(--petrol);
+  padding-block: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.project-head {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: baseline;
+}
+
+.project-name {
+  margin: 0;
+  font-size: clamp(1.9rem, 4vw, 3.4rem);
+  line-height: 1.02;
+  font-weight: 600;
+  letter-spacing: -.055em;
+}
+
+.project-category, .project-status { margin: 0; color: var(--teal); font-size: .9rem; }
+.project-category { font-family: var(--mono); text-transform: uppercase; }
+.project-status { display: inline-flex; align-items: center; gap: .55rem; }
+
+.project-body { display: grid; gap: 1rem; max-width: 38rem; padding-block-start: clamp(1rem, 2vw, 1.75rem); }
+.project-body p { margin: 0; font-size: 1rem; line-height: 1.55; }
+
+.project-purpose { font-weight: 600; }
+
+.footer a { flex-shrink: 0; }
+.footer { background: var(--petrol); color: var(--cream); position: relative; z-index: 2; }
+
+@media (max-width: 48rem) {
+  .masthead, .footer { min-height: 4.25rem; }
+  .hero { min-height: clamp(26rem, 78vh, 40rem); }
+  .hero h1 { font-size: clamp(3.4rem, 14.5vw, 6.5rem); }
+  .hero-sub { margin-block-end: .25rem; }
+  .hero-art {
+    background:
+      linear-gradient(180deg, var(--petrol) 0%, rgb(14 47 46 / 20%) 24%, rgb(14 47 46 / 78%) 54%, var(--petrol) 93%),
+      url("assets/marble.jpg") 68% 70% / 190% auto no-repeat;
+  }
+  .project-head { grid-template-columns: minmax(0, 1fr) auto; }
+  .project-name { grid-column: 1 / 3; }
+  .project-status { grid-column: 1; }
+  .project-category { grid-column: 2; justify-self: end; text-align: right; }
+}
