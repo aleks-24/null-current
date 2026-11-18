@@ -3,9 +3,12 @@
 import json
 import math
 import os
+import sys
 from datetime import datetime, timezone
 from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+WINDOWS = ("rolling", "weekly", "monthly")
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -15,7 +18,7 @@ class NoRedirect(HTTPRedirectHandler):
 
 def summarize(payload):
     windows = {}
-    for name in ("rolling", "weekly", "monthly"):
+    for name in WINDOWS:
         meter = payload["usage"][name]
         percent = meter["percent"]
         if type(percent) not in (int, float) or not math.isfinite(percent) or percent < 0:
@@ -42,13 +45,40 @@ def summarize(payload):
     }
 
 
+def summarize_console(payload, workspace):
+    if not workspace or payload["workspace"]["id"] != workspace:
+        raise ValueError("unexpected Console workspace")
+    meters = {}
+    for name in WINDOWS:
+        meter = payload["go"][name]
+        if type(meter["limited"]) is not bool or type(meter["resetsAt"]) is not int:
+            raise ValueError("invalid Console meter")
+        meters[name] = {
+            "percent": meter["percent"],
+            "status": "rate-limited" if meter["limited"] else "ok",
+            "resetsAt": datetime.fromtimestamp(meter["resetsAt"] / 1000, timezone.utc).isoformat(),
+        }
+    return summarize({"usage": meters})
+
+
+def report(result):
+    result.setdefault("checkedAt", datetime.now(timezone.utc).isoformat())
+    print(json.dumps(result))
+    return int(result["advice"] == "unknown")
+
+
 def main():
+    workspace = os.environ.get("OPENCODE_GO_WORKSPACE_ID")
+    if sys.argv[1:] == ["--console-json"]:
+        try:
+            return report(summarize_console(json.load(sys.stdin), workspace))
+        except (ValueError, KeyError, TypeError, OSError, OverflowError):
+            return report({"advice": "unknown", "reason": "Console meters unavailable for configured workspace"})
+
     key = os.environ.get("OPENCODE_API_KEY")
     if not key:
-        print(json.dumps({"advice": "unknown", "reason": "missing Go credential"}))
-        return 1
+        return report({"advice": "unknown", "reason": "missing Go credential"})
     headers = {"Accept": "application/json", "Authorization": f"Bearer {key}"}
-    workspace = os.environ.get("OPENCODE_GO_WORKSPACE_ID")
     if workspace:
         headers["x-opencode-org-id"] = workspace
     request = Request("https://opencode.ai/zen/go/v1/usage", headers=headers)
@@ -59,8 +89,7 @@ def main():
         result = {"advice": "unknown", "reason": f"Go usage endpoint returned HTTP {error.code}"}
     except (URLError, TimeoutError, ValueError, AttributeError, KeyError, TypeError):
         result = {"advice": "unknown", "reason": "Go usage response unavailable or invalid"}
-    print(json.dumps(result))
-    return int(result["advice"] == "unknown")
+    return report(result)
 
 
 if __name__ == "__main__":
