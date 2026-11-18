@@ -13,3 +13,5 @@ Founder reported **0% used on 16 November 2026**, renewing **15 December 2026**.
 - Keep one concise allocation record: checked time, catalog source, actual usage source/reset, task and data class, model, fallback, reason and outcome. Catalog refresh alone makes no inference calls.
 
 Architect owns the decisions. The installed Paperclip permission `agents:configure` also permits broader changes; it is not model-only delegation. Until a narrow enforcement path is verified, the board applies Architect's exact model selections. A daily routine must not claim that it has changed models when it only proposed them.
+
+Trial model changes on the same scoped task, starting commit, and time limit. Use an independent verdict, elapsed time, founder minutes, and available allowance data. Keep proven assignments when the catalog changes without a clear improvement.

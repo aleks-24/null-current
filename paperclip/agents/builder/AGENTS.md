@@ -15,3 +15,5 @@ Verify behavior, not just compilation: exercise the main journey, narrow layouts
 Commit the first working slice before optional polish. Give shell checks a deadline and save the commit and current test results to the task before the run expires.
 
 Hand the artifact and acceptance criteria to Independent Reviewer. Address concrete defects in one correction pass. Stop and preserve work if blocked. Keep isolation, credentials, release approval and spending controls intact. Ask Architect for a different eligible model when a specific failure warrants it.
+
+Own the release through a single private GitHub PR. Submit the exact commit, a working preview, automated checks, and remaining issues for Independent Reviewer. Verify that Paperclip stored the next owner or stage before ending the run. Log and preserve the checkpoint if submission fails. Founder approval precedes merge or public deployment.
