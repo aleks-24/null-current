@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e2f2e">
+  <title>Forecast Lab — Null Current</title>
+  <meta name="description" content="See what two models predicted, follow the sources that will settle each question, and record your own estimate.">
+  <link rel="canonical" href="https://nullcurrent.com/workshop/forecasts/">
+  <meta property="og:site_name" content="Null Current">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Forecast Lab — Null Current">
+  <meta property="og:description" content="See what two models predicted, follow the sources that will settle each question, and record your own estimate.">
+  <meta property="og:url" content="https://nullcurrent.com/workshop/forecasts/">
+  <meta property="og:image" content="https://nullcurrent.com/assets/marble.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/brand-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="../project.css">
+  <script type="module" src="forecast.mjs"></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="logo" href="/" aria-label="Null Current home">
+      <img class="logo-mark" src="/assets/brand-mark.svg" width="218" height="116" alt="">
+      <img class="logo-word" src="/assets/wordmark.svg" width="581" height="166" alt="">
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="/workshop/">Projects <span aria-hidden="true">↗</span></a>
+      <a href="/#manifesto">Manifesto</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="page-head">
+      <p class="eyebrow"><a href="/workshop/">The Workshop</a></p>
+      <h1>Forecast Lab</h1>
+      <p>See what two models predicted, follow the sources that will settle each question, and record your own estimate.</p>
+    </header>
+    <section class="paper section project-content" aria-labelledby="forecast-title">
+      <div class="wrap">
+        <h2 class="section-title" id="forecast-title">Milestone questions</h2>
+        <p class="intro">Each question names the evidence that will settle it. Forecasts are scored once there’s an outcome. Your forecast stays in this browser and can be exported.</p>
+        <noscript><p>Enable JavaScript to enter a forecast or look up its source.</p></noscript>
+        <div id="forecast-list"><p>Loading milestone questions…</p></div>
+        <button id="export-forecasts" type="button" class="button" disabled>Download my forecasts</button>
+        <div id="scoreboard"></div>
+        <details class="details">
+          <summary>How these forecasts are scored</summary>
+          <p>GLM 5.3 and Kimi K2.7 Code received the same dated summary of FDA consultations, IFR coverage and the quail decision. Each submitted an independent probability on 18 November 2026. We compare them with a fixed 50% baseline.</p>
+          <p>Brier error is the squared difference between the forecast probability and the outcome. A lower value is better. Missing or inconclusive outcomes stay unscored.</p>
+        </details>
+
+        <details class="details" id="citations">
+          <summary>Find the source behind a forecast</summary>
+          <form id="citation-search">
+            <label for="claim">Question, ID, or listed source URL</label>
+            <div class="field-row">
+              <input id="claim" name="claim" type="search" required maxlength="600" placeholder="Try cultivated">
+              <button type="submit" class="button">Find source</button>
+            </div>
+          </form>
+          <div id="citation-results" aria-live="polite"></div>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-inner">
+      <a href="/">Null Current</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

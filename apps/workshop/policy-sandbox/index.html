@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e2f2e">
+  <title>Policy Sandbox — Null Current</title>
+  <meta name="description" content="Allocate €12 million in a hypothetical city. Compare the needs of households today with the cost of creating affordable homes over five years.">
+  <link rel="canonical" href="https://nullcurrent.com/workshop/policy-sandbox/">
+  <meta property="og:site_name" content="Null Current">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Policy Sandbox — Null Current">
+  <meta property="og:description" content="Allocate €12 million in a hypothetical city. Compare the needs of households today with the cost of creating affordable homes over five years.">
+  <meta property="og:url" content="https://nullcurrent.com/workshop/policy-sandbox/">
+  <meta property="og:image" content="https://nullcurrent.com/assets/marble.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/brand-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="../project.css">
+  <script type="module" src="policy.mjs"></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="logo" href="/" aria-label="Null Current home">
+      <img class="logo-mark" src="/assets/brand-mark.svg" width="218" height="116" alt="">
+      <img class="logo-word" src="/assets/wordmark.svg" width="581" height="166" alt="">
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="/workshop/">Projects <span aria-hidden="true">↗</span></a>
+      <a href="/#manifesto">Manifesto</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="page-head">
+      <p class="eyebrow"><a href="/workshop/">The Workshop</a></p>
+      <h1>Policy Sandbox</h1>
+      <p>Allocate €12 million in a hypothetical city. Compare the needs of households today with the cost of creating affordable homes over five years.</p>
+    </header>
+    <section class="paper section project-content" aria-labelledby="housing-title">
+      <div class="wrap">
+        <h2 class="section-title" id="housing-title">Housing under a fixed budget</h2>
+        <section class="policy-cases" aria-label="Housing trade-offs">
+          <div><h3>Keep people housed</h3><p>Rent support has an immediate effect in the model. It uses money that could add more affordable homes later.</p></div>
+          <div><h3>Increase supply</h3><p>Building and conversions add homes over time. Their output depends on the cost and capacity assumptions below.</p></div>
+        </section>
+        <noscript><p>Enable JavaScript to run the housing model.</p></noscript>
+        <div class="sandbox">
+          <form id="policy" class="policy-controls">
+            <fieldset>
+              <legend>Your allocation</legend>
+              <label for="relief">Emergency rent support <output id="relief-value" for="relief">€4m</output></label>
+              <input id="relief" type="range" min="0" max="12" step="1" value="4">
+              <label for="building">New homes <output id="building-value" for="building">€5m</output></label>
+              <input id="building" type="range" min="0" max="8" step="1" value="5">
+              <p>Existing-home conversion <output id="conversion">€3m</output></p>
+            </fieldset>
+            <fieldset>
+              <legend>Conditions and priorities</legend>
+              <label for="pressure">Households at risk next year <output id="pressure-value" for="pressure">500</output></label>
+              <input id="pressure" type="range" min="100" max="900" step="50" value="500">
+              <label for="capacity">Construction cost multiplier <output id="capacity-value" for="capacity">1.2×</output></label>
+              <input id="capacity" type="range" min="1" max="2.5" step=".1" value="1.2">
+              <label for="priority">Priority</label>
+              <select id="priority">
+                <option value="balanced">Balance both outcomes</option>
+                <option value="immediate">Help households sooner</option>
+                <option value="long-term">Add more homes over five years</option>
+              </select>
+            </fieldset>
+          </form>
+          <div class="policy-results" id="policy-results" aria-live="polite">
+            <p>Waiting for the model.</p>
+          </div>
+        </div>
+        <details class="details">
+          <summary>Model assumptions</summary>
+          <p>Each €1m in rent support reaches 70 at-risk households, up to the number at risk. Conversions reach 12 households in year one and add 20 affordable homes over five years per €1m. New builds add 36 homes over five years per €1m at base cost. Higher construction costs reduce new-build output. Conversion costs rise by one third as much in this example. The model checks every allocation in whole millions. Your selected priority determines how it weighs immediate support against new homes.</p>
+          <p>The inputs, population, and effects are illustrative. Compare them as scenarios for the same hypothetical city.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-inner">
+      <a href="/">Null Current</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

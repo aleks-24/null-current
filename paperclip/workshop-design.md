@@ -7,4 +7,4 @@ Explorer owns the proposal. Use the founder’s [Figma brand guidelines](https:/
 - Use only real projects and navigation destinations. The example app and menu items in the visual reference illustrate the brand. The Workshop is the first confirmed public project.
 - Coordinate with Independent Reviewer on the information each project needs. Give Builder the design direction with concrete layout and asset instructions after review.
 
-The Workshop release candidate uses petrol `#0E2F2E`, teal `#2D6B69`, cream `#EDE9DE`, salmon `#D98872` and ink `#0A1A1A`. Use cream or salmon text on petrol and reserve teal text for cream surfaces. The candidate uses the existing licensed Instrument Sans and a system monospace. The founder's marble and grain files are local decorative assets.
+The public pages share the palette and typography in `apps/landing/assets/site.css`. The landing hero uses the original diagonal crest at or below its native width and the exported Neue Montreal wordmark. Body copy uses Inter and labels use IBM Plex Mono.

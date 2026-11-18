@@ -1,89 +1,18 @@
-import { budget, housingOutcomes, recommendHousing, brierScore, canScore, csv } from "./model.mjs";
+import { brierScore, canScore } from "../models.mjs";
+import { outcomesTable, node, link, downloadCsv } from "../ui.mjs";
 
 const byId = (id) => document.getElementById(id);
-const money = (millions) => "€" + millions + "m";
 const calendar = new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone: "UTC" });
-const outcomesTable = (rows, headings) => {
-  const table = node("table");
-  table.createTHead().append(node("tr", "", headings.map((heading) => {
-    const cell = node("th", heading);
-    cell.scope = "col";
-    return cell;
-  })));
-  const body = table.createTBody();
-  for (const [label, ...values] of rows) {
-    const title = node("th", label);
-    title.scope = "row";
-    body.append(node("tr", "", [title, ...values.map((value) => node("td", value))]));
-  }
-  return table;
-};
 
-function node(tag, label = "", children = []) {
-  const element = document.createElement(tag);
-  element.textContent = label;
-  element.append(...children);
-  return element;
+function forecastChance(probability) {
+  const meter = node("meter");
+  meter.max = 100;
+  meter.value = probability;
+  meter.setAttribute("aria-hidden", "true");
+  const view = node("span", "", [node("span", probability + "%"), meter]);
+  view.className = "chance";
+  return view;
 }
-
-function link(label, url) {
-  const anchor = node("a", label);
-  anchor.href = url;
-  return anchor;
-}
-
-function downloadCsv(filename, rows) {
-  const url = URL.createObjectURL(new Blob([csv(rows)], { type: "text/csv;charset=utf-8" }));
-  const anchor = link("", url);
-  anchor.download = filename;
-  document.body.append(anchor);
-  anchor.click();
-  anchor.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-byId("comparison").addEventListener("submit", (event) => {
-  event.preventDefault();
-  const fields = new FormData(event.currentTarget);
-  const columns = [
-    ["System", "system"], ["Picks per hour", "throughput"],
-    ["Interventions per shift", "interventions"], ["Evidence URL", "source"]
-  ];
-  downloadCsv("robotics-comparison.csv", [
-    ["Evidence", "Vendor A", "Vendor B"],
-    ...columns.map(([label, field]) => [label, fields.get(field + "A"), fields.get(field + "B")])
-  ]);
-});
-
-function renderHousing() {
-  const relief = Number(byId("relief").value);
-  byId("building").max = budget - relief;
-  const building = Number(byId("building").value);
-  const conversion = budget - relief - building;
-  const pressure = Number(byId("pressure").value);
-  const cost = Number(byId("capacity").value);
-  const priority = byId("priority").value;
-  const conditions = { pressure, cost };
-  const user = housingOutcomes({ relief, building, conversion }, conditions);
-  const model = recommendHousing(conditions, priority);
-  for (const [id, value] of Object.entries({
-    "relief-value": money(relief), "building-value": money(building), conversion: money(conversion),
-    "pressure-value": pressure, "capacity-value": cost.toFixed(1) + "×"
-  })) byId(id).textContent = value;
-  byId("policy-results").replaceChildren(
-    node("h3", "What each allocation produces"),
-    outcomesTable([
-      ["Rent support", money(relief), money(model.allocation.relief)],
-      ["New construction", money(building), money(model.allocation.building)],
-      ["Conversions", money(conversion), money(model.allocation.conversion)],
-      ["At-risk households helped in year one", user.households, model.outcomes.households],
-      ["Affordable homes added in five years", user.homes, model.outcomes.homes]
-    ], ["Measure", "Your plan", "Model"]),
-    node("p", "The model weights year-one help and five-year homes using the priority you selected.")
-  );
-}
-byId("policy").addEventListener("input", renderHousing);
-renderHousing();
 
 const storageKey = "null-current-forecasts-v1";
 function readPredictions() {
@@ -124,8 +53,8 @@ async function loadLedger() {
       article.append(node("p", score + " · ", [link("Resolution evidence", question.resolution.url)]));
     }
     article.append(outcomesTable([
-      ["Fixed baseline", "50%", typeof outcome === "boolean" ? brierScore(50, outcome).toFixed(3) : "Pending", "Equal odds"],
-      ...official.map((entry) => [entry.model, entry.p + "%",
+      ["Fixed baseline", forecastChance(50), typeof outcome === "boolean" ? brierScore(50, outcome).toFixed(3) : "Pending", "Equal odds"],
+      ...official.map((entry) => [entry.model, forecastChance(entry.p),
         canScore(entry, question) ? brierScore(entry.p, outcome).toFixed(3) : "Pending", entry.reason + " Recorded " + calendar.format(new Date(entry.at)) + "."])
     ], ["Forecaster", "Chance", "Brier error", "Reason"]));
     const feedback = node("p");
@@ -146,7 +75,7 @@ async function loadLedger() {
       probability.step = "1";
       probability.required = true;
       const button = node("button", "Record forecast");
-      button.className = "atlas-button";
+      button.className = "button";
       button.type = "submit";
       form.append(node("label", "Your chance of yes (%)", [probability]), button);
       form.addEventListener("submit", (event) => {

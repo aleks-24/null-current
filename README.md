@@ -31,4 +31,4 @@ The [CEO mail workflow](ops/mail.md) is off by default. Office runs without API 
 
 ## Public site
 
-Run `python3 ops/build-public.py /tmp/null-current-public` with a new output directory. Serve the output with any static host. The Workshop Atlas keeps source dates and forecasts in `apps/workshop/innovation/ledger.json`. After verifying an outcome, record its boolean result, UTC timestamp and evidence URL in the question’s `resolution` field.
+Run `python3 ops/build-public.py /tmp/null-current-public` with a new output directory. Serve the output with any static host. Forecast Lab keeps source dates and forecasts in `apps/workshop/forecasts/ledger.json`. After verifying an outcome, record its boolean result, UTC timestamp and evidence URL in the question’s `resolution` field.

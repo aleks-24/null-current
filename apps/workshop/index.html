@@ -1,60 +1,86 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0e2f2e">
-    <meta name="description" content="The Workshop is Null Current's public project index — what each project does and where it stands.">
-    <title>The Workshop — Null Current</title>
-    <link rel="stylesheet" href="workshop.css">
-  </head>
-  <body>
-    <a class="skip-link" href="#projects">Skip to project index</a>
-    <header class="masthead">
-      <a class="wordmark" href="../"><img src="assets/wordmark.svg" width="138" height="39" alt="Null Current home"></a>
-      <nav aria-label="Main navigation">
-        <a href="#projects">Projects <span aria-hidden="true">↘</span></a>
-      </nav>
-    </header>
-    <main>
-      <section class="hero" aria-labelledby="page-title">
-        <div class="hero-art" aria-hidden="true"></div>
-        <div class="hero-copy">
-          <h1 id="page-title">The<br>Workshop<span aria-hidden="true">.</span></h1>
-          <p class="hero-sub">Public projects from Null Current — what each one is for, and where it stands.</p>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e2f2e">
+  <title>The Workshop — Null Current</title>
+  <meta name="description" content="Explore Null Current’s research, forecasting benchmark, policy simulator and deployment comparison.">
+  <link rel="canonical" href="https://nullcurrent.com/workshop/">
+  <meta property="og:site_name" content="Null Current">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The Workshop — Null Current">
+  <meta property="og:description" content="Explore Null Current’s research, forecasting benchmark, policy simulator and deployment comparison.">
+  <meta property="og:url" content="https://nullcurrent.com/workshop/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image" content="https://nullcurrent.com/assets/marble.jpg">
+  <meta property="og:image:width" content="1313">
+  <meta property="og:image:height" content="639">
+  <meta property="og:image:alt" content="A cream current flowing through deep petrol">
+  <link rel="icon" href="/assets/brand-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="logo" href="/" aria-label="Null Current home">
+      <img class="logo-mark" src="/assets/brand-mark.svg" width="218" height="116" alt="">
+      <img class="logo-word" src="/assets/wordmark.svg" width="581" height="166" alt="">
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="/workshop/" aria-current="page">Projects <span aria-hidden="true">↗</span></a>
+      <a href="/#manifesto">Manifesto</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="page-head index-head" aria-labelledby="workshop-title">
+      <h1 id="workshop-title">The Workshop</h1>
+      <p>Research and tools you can try from Null Current.</p>
+      <a class="text-link" href="#projects">Browse projects <span aria-hidden="true">↓</span></a>
+    </section>
+    <section class="paper section" id="projects" aria-labelledby="index-title" tabindex="-1">
+      <div class="wrap">
+        <h2 class="section-title" id="index-title">Project index</h2>
+        <div class="project-list">
+          <a class="project-row" href="innovation/">
+            <p class="eyebrow">Research explorer</p>
+            <h3>Innovation Atlas</h3>
+            <p>What stands between an invention and everyday adoption? Explore the evidence on cultivated meat and robotics.</p>
+            <span class="project-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="project-row" href="forecasts/">
+            <p class="eyebrow">Forecast benchmark</p>
+            <h3>Forecast Lab</h3>
+            <p>Compare dated AI forecasts against real outcomes and trace every question to its source.</p>
+            <span class="project-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="project-row" href="policy-sandbox/">
+            <p class="eyebrow">Interactive simulation</p>
+            <h3>Policy Sandbox</h3>
+            <p>Allocate a city’s housing budget, then see how different conditions change the trade-offs.</p>
+            <span class="project-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="project-row" href="deployment-evidence/">
+            <p class="eyebrow">Evaluation tool</p>
+            <h3>Deployment Evidence</h3>
+            <p>Compare evidence from two robotics vendors and export a brief for the buying team.</p>
+            <span class="project-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="project-row" href="#workshop-title">
+            <p class="eyebrow">Project index</p>
+            <h3>The Workshop</h3>
+            <p>This site gives every Null Current project a place to explain what it does and let you try it.</p>
+            <span class="project-arrow" aria-hidden="true">↑</span>
+          </a>
         </div>
-      </section>
-      <section class="projects" id="projects" aria-labelledby="project-index" tabindex="-1">
-        <div class="project-inner">
-          <h2 id="project-index" class="kicker">Project index</h2>
-          <article class="project" id="the-workshop">
-            <header class="project-head">
-              <h3 class="project-name">The Workshop</h3>
-              <p class="project-category">Public dashboard</p>
-              <p class="project-status"><span class="status-dot" aria-hidden="true"></span>In development</p>
-            </header>
-            <div class="project-body">
-              <p class="project-purpose">A public dashboard of Null Current projects.</p>
-              <p>The Workshop gives each Null Current project a place to explain what it does and show where it stands. It helps you see what is being built, who it is for, and whether you can use it yet.</p>
-            </div>
-          </article>
-          <article class="project" id="innovation-atlas">
-            <header class="project-head">
-              <h3 class="project-name"><a href="innovation/">Innovation Atlas</a></h3>
-              <p class="project-category">Public research</p>
-              <p class="project-status"><span class="status-dot" aria-hidden="true"></span>Prototype</p>
-            </header>
-            <div class="project-body">
-              <p class="project-purpose">Follow the gap between a promising invention and everyday use.</p>
-              <p>See the evidence on cultivated meat and robotics, compare dated milestone forecasts, or test a housing policy in a small simulation.</p>
-            </div>
-          </article>
-        </div>
-      </section>
-    </main>
-    <footer class="footer">
-      <p>Null Current — independent software studio.</p>
-      <a href="#page-title">Back to top <span aria-hidden="true">↑</span></a>
-    </footer>
-  </body>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-inner">
+      <a href="/">Null Current</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
 </html>
