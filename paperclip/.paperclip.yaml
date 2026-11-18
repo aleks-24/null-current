@@ -18,3 +18,6 @@ agents:
   architect:
     runtime: {heartbeat: {enabled: false, maxConcurrentRuns: 1}}
     permissions: {canCreateAgents: false, canCreateSkills: false}
+  marketing:
+    runtime: {heartbeat: {enabled: false, maxConcurrentRuns: 1}}
+    permissions: {canCreateAgents: false, canCreateSkills: false}
