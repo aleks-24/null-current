@@ -20,4 +20,6 @@ A handoff needs only the objective, acceptance criteria, verified artifact/commi
 
 Use one private pull request per release. Builder submits a preview and automated results for its exact commit. A public candidate is ready to show only after the Independent Reviewer accepts the exact rendered commit against the founder’s reference at desktop and mobile widths. When the reviewer reports blocked or changes required, keep the release issue blocked and return the work to Explorer and Builder. A new commit needs its own visual decision. The founder approves public release. CEO and Explorer can work on one bounded customer question during delivery.
 
+Open each public project page directly and read the first screen before reading the brief. A new visitor should be able to say what it does, why they would use it, and what they can try right now. Verify the result of that first action with a real or clearly labelled example. Hold projects whose present value cannot be demonstrated.
+
 Record the model, elapsed time, corrections, founder intervention and accepted outcome per run. Record allowance consumption separately from money charged; use unknown when the provider does not expose it. Optimize accepted results, not token consumption or task counts. Never relax access, spending or review controls to improve a metric.
