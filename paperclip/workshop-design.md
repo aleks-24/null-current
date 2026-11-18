@@ -1,6 +1,6 @@
 # Workshop design direction
 
-Explorer owns the proposal. Use the founder’s [Figma brand guidelines](https://www.figma.com/design/iFxrpU0jpjuTPRITFdI6EN?node-id=0-1) and [attached visual reference](references/workshop-brand-reference.png) together. The brand export supplies the wordmark and source textures. The reference image shows how type, textured surfaces and the palette work together.
+Explorer owns the proposal. Open the founder’s [visual guide](references/workshop-brand-reference.png) before proposing a design. It sets the visual direction where [Figma](https://www.figma.com/design/iFxrpU0jpjuTPRITFdI6EN?node-id=0-1) differs or is incomplete. Use Figma and the approved brand export for editable assets.
 
 - Propose a composition that integrates the marbling into the hero surface. Show how the grain and the edge of the flow interact with the typography at desktop and phone widths. Keep the approved deep petrol, cream and muted salmon direction.
 - Use the type roles in the reference. Neue Montreal is display, IBM Plex Mono is for labels, and Inter is for body. Confirm the Neue Montreal web license before distributing font files.
