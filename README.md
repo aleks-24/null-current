@@ -28,3 +28,7 @@ For remote access, use Cloudflare Free. Set the tunnel origin to `http://proxy:8
 ## Optional mail
 
 The [CEO mail workflow](ops/mail.md) is off by default. Office runs without API keys for mail or AI. Run `python3 -m unittest discover -s tests` to check the bridge locally. The GitHub Actions check runs on demand.
+
+## Public site
+
+Run `python3 ops/build-public.py /tmp/null-current-public` with a new output directory. Serve the output with any static host. The Workshop Atlas keeps source dates and forecasts in `apps/workshop/innovation/ledger.json`. After verifying an outcome, record its boolean result, UTC timestamp and evidence URL in the question’s `resolution` field.

@@ -1,0 +1,76 @@
+{
+  "evidenceAsOf": "2026-11-18",
+  "questions": [
+    {
+      "id": "FDA-01",
+      "question": "Will the FDA publish another completed cultured-food consultation by February 28, 2027?",
+      "rule": "Yes if a new FDA consultation file dated after 18 November 2026 appears in the inventory by the deadline. The recent inventory listed IDs 000001, 000002, 000005, 000008 and 000039 at cutoff. Amendments to those files do not count.",
+      "source": "FDA consultation inventory",
+      "url": "https://www.fda.gov/food/human-food-made-cultured-animal-cells/inventory-completed-pre-market-consultations-human-food-made-cultured-animal-cells",
+      "closesAt": "2027-02-28T23:59:00Z",
+      "resolution": null
+    },
+    {
+      "id": "IFR-01",
+      "question": "Will IFR publish a new press release with ‘humanoid’ in its title by February 28, 2027?",
+      "rule": "Yes if IFR publishes a distinct press release dated after November 18, 2026 and by the deadline using the word humanoid or humanoids in its title. An updated article or a manufacturer release does not count.",
+      "source": "IFR press releases",
+      "url": "https://ifr.org/ifr-press-releases",
+      "closesAt": "2027-02-28T23:59:00Z",
+      "resolution": null
+    },
+    {
+      "id": "FSANZ-01",
+      "question": "Will Australia and New Zealand list a new permitted cultivated species by February 28, 2027?",
+      "rule": "Yes if the published Schedule 25A adds a species beyond quail after 18 November 2026 and by the deadline. The cutoff Schedule is F2025L00687. An application or draft does not count.",
+      "source": "Federal Register of Legislation, Schedule 25A",
+      "url": "https://www.legislation.gov.au/F2025L00687/latest/text",
+      "closesAt": "2027-02-28T23:59:00Z",
+      "resolution": null
+    }
+  ],
+  "forecasts": [
+    {
+      "id": "FDA-01",
+      "model": "GLM 5.3",
+      "p": 30,
+      "at": "2026-11-18T18:25:10.751Z",
+      "reason": "FDA completions are irregular, and the forecast covers only a few months."
+    },
+    {
+      "id": "IFR-01",
+      "model": "GLM 5.3",
+      "p": 35,
+      "at": "2026-11-18T18:25:10.751Z",
+      "reason": "IFR covers humanoids, but a standalone title using the word may fall outside the window."
+    },
+    {
+      "id": "FSANZ-01",
+      "model": "GLM 5.3",
+      "p": 8,
+      "at": "2026-11-18T18:25:10.751Z",
+      "reason": "The cutoff evidence names only quail, and assessing a new species can take longer than this window."
+    },
+    {
+      "id": "FDA-01",
+      "model": "Kimi K2.7 Code",
+      "p": 65,
+      "at": "2026-11-18T18:27:04.590Z",
+      "reason": "Multiple earlier consultations make a further listing in the window plausible."
+    },
+    {
+      "id": "IFR-01",
+      "model": "Kimi K2.7 Code",
+      "p": 45,
+      "at": "2026-11-18T18:27:04.590Z",
+      "reason": "IFR covers humanoid pilots, but the exact wording and timing of a new release are uncertain."
+    },
+    {
+      "id": "FSANZ-01",
+      "model": "Kimi K2.7 Code",
+      "p": 25,
+      "at": "2026-11-18T18:27:04.590Z",
+      "reason": "Quail is the first visible precedent, and approval of a different species may take longer."
+    }
+  ]
+}

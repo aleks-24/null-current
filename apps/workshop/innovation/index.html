@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e2f2e">
+  <meta name="description" content="Follow the evidence on cultivated meat and robotics, make a dated forecast, and explore a city housing policy.">
+  <title>Innovation Atlas · Null Current</title>
+  <link rel="canonical" href="https://nullcurrent.com/workshop/innovation/">
+  <link rel="stylesheet" href="../workshop.css">
+  <link rel="stylesheet" href="atlas.css">
+  <script type="module" src="atlas.mjs"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead">
+  <a class="wordmark" href="../../"><img src="../assets/wordmark.svg" width="138" height="39" alt="Null Current"></a>
+  <nav aria-label="Main navigation"><a href="../">The Workshop <span aria-hidden="true">↗</span></a></nav>
+</header>
+<main id="main" tabindex="-1">
+  <section class="atlas-hero" aria-labelledby="atlas-title">
+    <div class="atlas-wrap">
+      <p class="atlas-label">The Workshop / Research prototype</p>
+      <h1 id="atlas-title">Innovation<br>Atlas<span>.</span></h1>
+      <p>What has to happen before a new technology becomes ordinary?</p>
+      <nav class="atlas-nav" aria-label="Innovation Atlas sections">
+        <a href="#evidence">Explore the evidence ↓</a>
+        <a href="#forecasts">Forecasts ↓</a>
+        <a href="#housing">Policy sandbox ↓</a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="atlas-paper" id="evidence" aria-labelledby="evidence-title">
+    <div class="atlas-wrap">
+      <p class="atlas-label">Evidence through 18 November 2026</p>
+      <h2 id="evidence-title">The path to adoption</h2>
+      <article class="dossier" id="cultivated-meat">
+        <div class="dossier-heading">
+          <p class="atlas-label">Cultivated meat</p>
+          <h3>Can it move beyond small launches?</h3>
+          <p>Some cultivated foods are served commercially. Larger, consistent production at a competitive cost remains a hurdle. Public figures for repeat production volumes are limited.</p>
+        </div>
+        <ol class="milestones">
+          <li><span class="atlas-label">Regulatory record</span><strong>Completed U.S. consultations</strong><p>The FDA publishes its evaluations and sponsor submissions. Each consultation concerns a specific product.</p><a href="https://www.fda.gov/food/human-food-made-cultured-animal-cells/inventory-completed-pre-market-consultations-human-food-made-cultured-animal-cells">FDA inventory ↗</a></li>
+          <li><span class="atlas-label">Commercial evidence</span><strong>Limited restaurant availability</strong><p>Australia’s industry department reports that Vow’s cultivated quail products are served in high-end restaurants in Australia and Singapore.</p><a href="https://www.industry.gov.au/news/getting-lab-grown-meat-market">Australian industry department ↗</a></li>
+          <li><span class="atlas-label">What to watch</span><strong>Reliable output and price</strong><p>Watch for repeat production volumes and prices from the same product over time. Industry research identifies production costs and scale as barriers. Australia publishes permitted species separately.</p><a href="https://gfi.org/resource/cultivated-meat-seafood-and-ingredients-state-of-the-industry/">Industry report ↗</a> · <a href="https://www.foodstandards.gov.au/food-standards-code/legislation">Food standards code ↗</a></li>
+        </ol>
+      </article>
+      <article class="dossier" id="robotics">
+        <div class="dossier-heading">
+          <p class="atlas-label">Robotic automation</p>
+          <h3>What works on a real shift?</h3>
+          <p>IFR counted about five million industrial robots operating in 2025. For a warehouse assessing mixed-item picking, site conditions, human intervention, and integration matter more than the global count.</p>
+        </div>
+        <ol class="milestones">
+          <li><span class="atlas-label">Measured adoption</span><strong>Factory deployments at scale</strong><p>IFR counts operating industrial robots across applications and markets.</p><a href="https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally">World Robotics release ↗</a></li>
+          <li><span class="atlas-label">Commercial constraint</span><strong>Pilots and assisted operation</strong><p>IFR reports that many humanoid applications are specialized and often depend on human teleoperation. Safety, training, and maintenance affect the economics.</p><a href="https://ifr.org/ifr-press-releases/news/record-4-million-robots-work-in-factories-around-the-globe">IFR service robotics report ↗</a></li>
+          <li><span class="atlas-label">What to watch</span><strong>Evidence from normal shifts</strong><p>Compare picks per hour alongside staff interventions and the cost of connecting to the warehouse’s existing systems. Published cases should identify the site conditions.</p><a href="https://interactanalysis.com/research/warehouse-automation-quarterly-tracker/">Warehouse market tracker ↗</a></li>
+        </ol>
+        <details class="atlas-details">
+          <summary>Compare evidence for two vendors</summary>
+          <p>Record what each vendor can substantiate for the same job and shift length. Unknowns stay blank. Your notes stay on this page until you download them.</p>
+          <form id="comparison">
+            <div class="tool-scroll">
+              <table>
+                <thead><tr><th scope="col">Evidence</th><th scope="col">Vendor A</th><th scope="col">Vendor B</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">System</th><td><input name="systemA" aria-label="Vendor A system" maxlength="100"></td><td><input name="systemB" aria-label="Vendor B system" maxlength="100"></td></tr>
+                  <tr><th scope="row">Picks per hour</th><td><input name="throughputA" aria-label="Vendor A picks per hour" type="number" min="0" step="any"></td><td><input name="throughputB" aria-label="Vendor B picks per hour" type="number" min="0" step="any"></td></tr>
+                  <tr><th scope="row">Interventions per shift</th><td><input name="interventionsA" aria-label="Vendor A interventions per shift" type="number" min="0" step="any"></td><td><input name="interventionsB" aria-label="Vendor B interventions per shift" type="number" min="0" step="any"></td></tr>
+                  <tr><th scope="row">Source</th><td><input name="sourceA" aria-label="Vendor A evidence URL" type="url" maxlength="500"></td><td><input name="sourceB" aria-label="Vendor B evidence URL" type="url" maxlength="500"></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <button type="submit" class="atlas-button">Download comparison</button>
+          </form>
+        </details>
+      </article>
+    </div>
+  </section>
+
+  <section class="atlas-section atlas-dark" id="forecasts" aria-labelledby="forecast-title">
+    <div class="atlas-wrap">
+      <p class="atlas-label">Forecast ledger</p>
+      <h2 id="forecast-title">Put a date on it.</h2>
+      <p class="atlas-intro">Each question names the evidence that will settle it. Forecasts are scored once there’s an outcome. Your forecast stays in this browser and can be exported.</p>
+      <noscript><p>Enable JavaScript to enter a forecast or look up its source.</p></noscript>
+      <div id="forecast-list"><p>Loading milestone questions…</p></div>
+      <button id="export-forecasts" type="button" class="atlas-button" disabled>Download my forecasts</button>
+      <div id="scoreboard"></div>
+      <details class="atlas-details">
+        <summary>How these forecasts are scored</summary>
+        <p>GLM 5.3 and Kimi K2.7 Code received the same dated summary of FDA consultations, IFR coverage and the quail decision. Each submitted an independent probability on 18 November 2026. We compare them with a fixed 50% baseline.</p>
+        <p>Brier error is the squared difference between the forecast probability and the outcome. A lower value is better. Missing or inconclusive outcomes stay unscored.</p>
+      </details>
+
+      <details class="atlas-details" id="citations">
+        <summary>Find the source behind a forecast</summary>
+        <form id="citation-search">
+          <label for="claim">Question, ID, or listed source URL</label>
+          <div class="field-row">
+            <input id="claim" name="claim" type="search" required maxlength="600" placeholder="Try cultivated">
+            <button type="submit" class="atlas-button">Find source</button>
+          </div>
+        </form>
+        <div id="citation-results" aria-live="polite"></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="atlas-section atlas-paper" id="housing" aria-labelledby="housing-title">
+    <div class="atlas-wrap">
+      <p class="atlas-label">Policy sandbox / Illustrative city</p>
+      <h2 id="housing-title">How would you use €12 million?</h2>
+      <p class="atlas-intro">Compare your housing budget with an allocation chosen by the model. Change the conditions to see which choices hold up. The numbers describe a hypothetical city.</p>
+      <noscript><p>Enable JavaScript to run the housing model.</p></noscript>
+      <div class="sandbox">
+        <form id="policy" class="policy-controls">
+          <fieldset>
+            <legend>Your allocation</legend>
+            <label for="relief">Emergency rent support <output id="relief-value" for="relief">€4m</output></label>
+            <input id="relief" type="range" min="0" max="12" step="1" value="4">
+            <label for="building">New homes <output id="building-value" for="building">€5m</output></label>
+            <input id="building" type="range" min="0" max="8" step="1" value="5">
+            <p>Existing-home conversion <output id="conversion">€3m</output></p>
+          </fieldset>
+          <fieldset>
+            <legend>Conditions and priorities</legend>
+            <label for="pressure">Households at risk next year <output id="pressure-value" for="pressure">500</output></label>
+            <input id="pressure" type="range" min="100" max="900" step="50" value="500">
+            <label for="capacity">Construction cost multiplier <output id="capacity-value" for="capacity">1.2×</output></label>
+            <input id="capacity" type="range" min="1" max="2.5" step=".1" value="1.2">
+            <label for="priority">Priority</label>
+            <select id="priority">
+              <option value="balanced">Balance both outcomes</option>
+              <option value="immediate">Help households sooner</option>
+              <option value="long-term">Add more homes over five years</option>
+            </select>
+          </fieldset>
+        </form>
+        <div class="policy-results" id="policy-results" aria-live="polite">
+          <p>Waiting for the model.</p>
+        </div>
+      </div>
+      <details class="atlas-details">
+        <summary>Model assumptions</summary>
+        <p>Each €1m in rent support reaches 70 at-risk households, up to the number at risk. Conversions reach 12 households in year one and add 20 affordable homes over five years per €1m. New builds add 36 homes over five years per €1m at base cost. Higher construction costs reduce new-build output. Conversion costs rise by one third as much in this example. The model tries every whole-million allocation and ranks them by the selected weighting of immediate help and new homes.</p>
+        <p>This sandbox has no estimate of actual rents, displacement, or policy effects. It illustrates trade-offs under the displayed assumptions.</p>
+      </details>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <a href="../">The Workshop</a>
+  <a href="#top">Back to top ↑</a>
+</footer>
+</body>
+</html>
