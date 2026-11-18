@@ -1,0 +1,324 @@
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("assets/instrument-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --petrol: #0e2f2e;
+  --cream: #ede9de;
+  --teal: #2d6b69;
+  --salmon: #d98872;
+  --ink: #0a1a1a;
+  --gutter: clamp(1.25rem, 5.5vw, 6rem);
+  --max-width: 96rem;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  background: var(--petrol);
+  color: var(--cream);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 0; }
+a { color: inherit; text-underline-offset: .3em; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+.skip-link {
+  position: absolute;
+  left: var(--gutter);
+  top: .5rem;
+  z-index: 3;
+  padding: .6em 1em;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: .8rem;
+  transform: translateY(-200%);
+}
+.skip-link:focus-visible { transform: none; }
+
+.masthead, .hero, .manifesto-inner, .door-inner, .footer {
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  min-height: 5rem;
+  background: var(--petrol);
+  position: relative;
+  z-index: 2;
+}
+.wordmark { display: inline-flex; min-height: 2.75rem; align-items: center; }
+.wordmark img { display: block; max-width: 100%; height: auto; }
+.masthead nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: .6em;
+  min-height: 2.75rem;
+  font-family: var(--mono);
+  font-size: .82rem;
+  text-decoration-color: var(--cream);
+}
+.masthead nav a:hover { color: var(--teal); }
+
+/* The one marble surface: the flow dissolves into flat petrol. */
+.hero {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  align-items: end;
+  min-height: clamp(30rem, 62vh, 46rem);
+  padding-block: clamp(2rem, 5vw, 4rem) clamp(2.75rem, 5vw, 5rem);
+}
+
+.hero-art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: var(--petrol);
+  background-image:
+    linear-gradient(90deg, var(--petrol) 10%, rgb(14 47 46 / 55%) 40%, rgb(14 47 46 / 10%) 72%, rgb(14 47 46 / 55%) 96%, var(--petrol)),
+    linear-gradient(180deg, var(--petrol) 0%, rgb(14 47 46 / 40%) 28%, rgb(14 47 46 / 0%) 58%, rgb(14 47 46 / 78%) 88%, var(--petrol)),
+    url("assets/marble.jpg");
+  background-repeat: no-repeat;
+  background-position: 72% 32%;
+  background-size: 160% auto;
+}
+.hero-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 90% at 78% 45%, rgb(237 233 222 / 14%), transparent 55%);
+}
+
+.hero-copy { position: relative; z-index: 1; }
+
+.hero-label {
+  margin: 0 0 clamp(1.25rem, 3vw, 2.5rem);
+  font-family: var(--mono);
+  font-size: .8rem;
+  letter-spacing: .08em;
+  color: var(--cream);
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(4.5rem, 10.6vw, 10.5rem);
+  font-weight: 650;
+  letter-spacing: -.07em;
+  line-height: .83;
+}
+
+.hero-sub {
+  max-width: 24rem;
+  margin-block: clamp(1.5rem, 3vw, 3rem) 0;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  line-height: 1.35;
+  color: var(--cream);
+}
+
+.hero .button { margin-block-start: clamp(1.5rem, 3vw, 2.5rem); }
+
+.hero-note {
+  margin-block: .9rem 0;
+  font-family: var(--mono);
+  font-size: .78rem;
+  letter-spacing: .05em;
+  color: var(--cream);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: .6em;
+  min-height: 2.75rem;
+  padding: 1em 1.6em;
+  background: var(--salmon);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: .85rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 150ms ease;
+}
+.button span { transition: translate 150ms ease; }
+.button:hover { background: var(--cream); }
+.button:hover span { translate: 2px 0; }
+.button:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
+
+/* Cream band between two petrol bands, ruled rows only. */
+.manifesto { background: var(--cream); color: var(--ink); }
+.manifesto-inner { padding-block: clamp(2.75rem, 5vw, 5rem); }
+
+.kicker {
+  margin: 0 0 clamp(1.3rem, 2.8vw, 2.6rem);
+  font-family: var(--mono);
+  font-size: .8rem;
+  font-weight: 400;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+.manifesto h2 {
+  margin: 0;
+  font-size: clamp(2.6rem, 5.5vw, 5rem);
+  font-weight: 650;
+  letter-spacing: -.05em;
+  line-height: .95;
+}
+
+.manifesto-intro {
+  max-width: 38rem;
+  margin-block: clamp(1.25rem, 2.5vw, 2rem) clamp(1.75rem, 3.5vw, 3rem);
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.commitments {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: commitment;
+}
+
+.commitments li {
+  counter-increment: commitment;
+  display: grid;
+  grid-template-columns: minmax(0, 6rem) minmax(0, 1fr);
+  gap: .25rem 1rem;
+  align-items: baseline;
+  border-top: 2px solid var(--ink);
+  padding-block: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.commitments li::before {
+  content: counter(commitment, decimal-leading-zero);
+  font-family: var(--mono);
+  font-size: .8rem;
+  letter-spacing: .08em;
+  color: var(--teal);
+}
+
+.commitments h3 {
+  grid-column: 2;
+  margin: 0;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 600;
+  letter-spacing: -.04em;
+  line-height: 1.05;
+}
+
+.commitments p {
+  grid-column: 2;
+  margin: .6rem 0 0;
+  max-width: 38rem;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+/* The door: same rhythm as the Workshop hero band. */
+.door { background: var(--petrol); }
+.door-inner { padding-block: clamp(2.75rem, 5vw, 5rem); }
+
+.kicker-door { color: var(--cream); }
+
+.door h2 {
+  margin: 0;
+  font-size: clamp(2.6rem, 5.5vw, 5rem);
+  font-weight: 650;
+  letter-spacing: -.05em;
+  line-height: .95;
+}
+
+.door h2 span { color: var(--salmon); }
+
+.door-body {
+  max-width: 38rem;
+  margin-block: clamp(1.25rem, 2.5vw, 2rem) 0;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.door-status {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  margin-block: clamp(1.25rem, 2.5vw, 2rem) 0;
+  font-family: var(--mono);
+  font-size: .8rem;
+  letter-spacing: .06em;
+  color: var(--cream);
+}
+
+.status-dot { flex: 0 0 .5rem; height: .5rem; border-radius: 50%; background: var(--salmon); }
+
+.door .button { margin-block-start: clamp(1.5rem, 3vw, 2.5rem); }
+
+.footer {
+  border-top: 2px solid var(--teal);
+  background: var(--petrol);
+  color: var(--cream);
+  position: relative;
+  z-index: 2;
+  padding-block: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.footer-name { margin: 0; font-size: .9rem; }
+
+.footer nav { display: flex; gap: 1.5rem; }
+.footer nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: .6em;
+  min-height: 2.75rem;
+  font-family: var(--mono);
+  font-size: .82rem;
+  text-decoration-color: var(--cream);
+}
+.footer nav a:hover { color: var(--teal); }
+
+.footer-note {
+  margin: .75rem 0 0;
+  font-family: var(--mono);
+  font-size: .78rem;
+  letter-spacing: .05em;
+}
+
+@media (max-width: 48rem) {
+  .masthead { min-height: 4.25rem; }
+  .hero { min-height: clamp(26rem, 78vh, 40rem); }
+  .hero h1 { font-size: clamp(3.4rem, 14.5vw, 6.5rem); }
+  .hero-sub { margin-block-end: .25rem; }
+  .hero-art {
+    background-image:
+      linear-gradient(180deg, var(--petrol) 0%, rgb(14 47 46 / 55%) 30%, rgb(14 47 46 / 8%) 60%, rgb(14 47 46 / 82%) 86%, var(--petrol)),
+      url("assets/marble.jpg");
+    background-position: 75% 42%;
+    background-size: 200% auto;
+  }
+  .commitments li { grid-template-columns: minmax(0, 1fr); }
+  .commitments h3, .commitments p { grid-column: auto; }
+  .footer-row { align-items: flex-start; flex-direction: column; }
+  .footer nav { gap: .5rem 1.5rem; flex-wrap: wrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button, .button span { transition: none; }
+  .button:hover span { translate: none; }
+}
