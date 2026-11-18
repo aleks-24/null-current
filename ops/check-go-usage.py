@@ -71,7 +71,10 @@ def main():
     workspace = os.environ.get("OPENCODE_GO_WORKSPACE_ID")
     if sys.argv[1:] == ["--console-json"]:
         try:
-            return report(summarize_console(json.load(sys.stdin), workspace))
+            payload = json.load(sys.stdin)
+            if isinstance(payload, dict):
+                payload = payload.get("data", payload)
+            return report(summarize_console(payload, workspace))
         except (ValueError, KeyError, TypeError, OSError, OverflowError):
             return report({"advice": "unknown", "reason": "Console meters unavailable for configured workspace"})
 
