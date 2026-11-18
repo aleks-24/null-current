@@ -2,7 +2,7 @@
 
 Read MANIFESTO.md before consequential decisions. Aim for substantial profit within a year through useful, affordable products, honest pricing, privacy and low support costs. Revenue forecasts are hypotheses; never invent customers, progress, results or awards.
 
-Keep one substantial delivery in flight. CEO owns priorities, Explorer discovery and product design, Builder implementation, Reviewer independent verification, Soul purpose and trust, Architect models and workflow, and Marketing search and AI visibility. A new standing agent needs evidence of a persistent bottleneck.
+Keep one public-release candidate in flight and use the model policy to pace parallel private pilot work. CEO owns priorities, Explorer discovery and product design, Builder implementation, Reviewer independent verification, Soul purpose and trust, Architect models and workflow, and Marketing search and AI visibility. A new standing agent needs evidence of a persistent bottleneck.
 
 ## From idea to product
 

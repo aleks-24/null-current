@@ -36,11 +36,18 @@ def summarize(payload):
 
     blocked = [window["resetsAt"] for window in windows.values() if window["limited"]]
     tight = [name for name, window in windows.items() if window["usedPercent"] >= 80]
+    if blocked or tight:
+        routine_slots = 0
+    elif any(window["usedPercent"] >= 70 for window in windows.values()):
+        routine_slots = 1
+    else:
+        routine_slots = 2
     return {
         "checkedAt": datetime.now(timezone.utc).isoformat(),
         "windows": windows,
         "advice": "free_or_wait" if blocked else "reserve" if tight else "available",
         "tightWindows": tight,
+        "routineSlots": routine_slots,
         "retryAfter": max(blocked, default=None),
     }
 
@@ -63,6 +70,7 @@ def summarize_console(payload, workspace):
 
 def report(result):
     result.setdefault("checkedAt", datetime.now(timezone.utc).isoformat())
+    result.setdefault("routineSlots", 0)
     print(json.dumps(result))
     return int(result["advice"] == "unknown")
 
