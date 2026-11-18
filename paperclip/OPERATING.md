@@ -18,6 +18,6 @@ Use the assigned isolated workspace and only reviewed skills whose descriptions 
 
 A handoff needs only the objective, acceptance criteria, verified artifact/commit, check results, remaining risk and next owner. Save durable decisions in Paperclip and versioned artifacts in Git. Restricted data and credentials stay out of Git and model-visible logs.
 
-Use one private pull request per release. Builder submits a preview and automated results for its exact commit. Independent Reviewer tests that revision in a browser, then Paperclip routes the decision to the founder. CEO and Explorer can work on one bounded customer question during delivery.
+Use one private pull request per release. Builder submits a preview and automated results for its exact commit. A public candidate is ready to show only after the Independent Reviewer accepts the exact rendered commit against the founder’s reference at desktop and mobile widths. When the reviewer reports blocked or changes required, keep the release issue blocked and return the work to Explorer and Builder. A new commit needs its own visual decision. The founder approves public release. CEO and Explorer can work on one bounded customer question during delivery.
 
 Record the model, elapsed time, corrections, founder intervention and accepted outcome per run. Record allowance consumption separately from money charged; use unknown when the provider does not expose it. Optimize accepted results, not token consumption or task counts. Never relax access, spending or review controls to improve a metric.

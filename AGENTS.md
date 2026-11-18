@@ -5,3 +5,4 @@
 - Keep the default deployment free of usage-based services. Ask before adding a paid plan, enabling overages, or connecting billed API credentials. The mail worker is opt-in, with automatic replies off by default.
 - Pin images. Review and test updates before deploying. Use `ops/up.sh` to start Office and keep encrypted recovery data portable to a clean Linux Docker host.
 - Check affected paths before shipping. For deployment changes, verify startup, local health, and the Cloudflare sign-in gate. Test recovery with an isolated deployment when changing the backup format.
+- Public product design and implementation belong to Paperclip. Explorer owns the design, Builder owns implementation, and Independent Reviewer owns visual acceptance. If any owner cannot run, record the blocker and recover the role. Taking over product work requires the founder’s explicit instruction.
