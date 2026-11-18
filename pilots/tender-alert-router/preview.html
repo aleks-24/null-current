@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Tender Alert Router · operator preview (NUL-24)</title>
+<!--
+  NUL-24 · one-page operator preview for the Tender Alert Router pilot.
+  Self-contained and fully offline: no dependencies, no network requests.
+  The three notices below are the synthetic fixtures from
+  pilots/tender-alert-router/fixtures/ (all data is fictional).
+-->
+<style>
+  :root {
+    --ink: #0a1a1a;
+    --petrol: #0e2f2e;
+    --petrol-deep: #062e2d;
+    --sage: #a4c6bc;
+    --cream: #f1ebde;
+    --paper: #f8f5ec;
+    --coral: #d78b72;
+    --coral-ink: #8a4630;
+    --muted: #5c6a66;
+    --line: #d8d2c2;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font: 0.95rem/1.5 system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  .wrap { max-width: 44rem; margin: 0 auto; padding: 0 clamp(0.75rem, 3vw, 1.5rem) 2rem; }
+  a { color: var(--petrol); }
+  .skip {
+    position: absolute; left: -999px; top: 0;
+    background: var(--petrol-deep); color: var(--cream);
+    padding: 0.5rem 1rem; z-index: 10;
+  }
+  .skip:focus { left: 0.5rem; top: 0.5rem; }
+
+  .hero {
+    background: var(--petrol-deep);
+    color: var(--cream);
+    padding: 1.4rem clamp(0.75rem, 3vw, 1.5rem) 1.3rem;
+    border-bottom: 3px solid var(--coral);
+  }
+  .hero-inner { max-width: 44rem; margin: 0 auto; }
+  .kicker {
+    margin: 0 0 0.35rem;
+    font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--coral); font-weight: 600;
+  }
+  .hero h1 {
+    margin: 0 0 0.3rem;
+    font-size: clamp(1.4rem, 5vw, 2rem);
+    line-height: 1.15;
+  }
+  .hero .sub { margin: 0; color: var(--sage); font-size: 0.85rem; max-width: 34rem; }
+
+  .flow {
+    display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem;
+    margin: 1rem 0 0; padding: 0; list-style: none;
+    font-size: 0.8rem; color: var(--muted);
+  }
+  .flow li { display: flex; align-items: baseline; gap: 0.3rem; }
+  .flow b { color: var(--coral-ink); font-weight: 700; }
+
+  section { margin-top: 1.4rem; }
+  h2 {
+    font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--petrol); margin: 0 0 0.6rem;
+    border-bottom: 1px solid var(--line); padding-bottom: 0.35rem;
+  }
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  legend { padding: 0; margin-bottom: 0.5rem; }
+  legend h2 { margin: 0; border: 0; padding: 0; }
+  .topic-tools { margin: 0.5rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .chip { position: relative; display: inline-flex; }
+  .chip input {
+    position: absolute; opacity: 0; width: 1px; height: 1px;
+    margin: 0; top: 0; left: 0;
+  }
+  .chip span {
+    display: inline-block; cursor: pointer;
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: 999px; padding: 0.32rem 0.75rem;
+    font-size: 0.82rem; user-select: none;
+  }
+  .chip span small { color: var(--muted); }
+  .chip input:checked + span {
+    background: var(--petrol); border-color: var(--petrol); color: var(--cream);
+  }
+  .chip input:checked + span small { color: var(--sage); }
+  .chip input:focus-visible + span { outline: 2px solid var(--coral); outline-offset: 2px; }
+
+  .btn {
+    font: inherit; font-size: 0.8rem; cursor: pointer;
+    border-radius: 0.45rem; padding: 0.35rem 0.8rem;
+    border: 1px solid var(--petrol); background: var(--paper); color: var(--petrol-deep);
+  }
+  .btn:hover { background: #eef3ef; }
+  .btn:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
+  .btn-primary { background: var(--coral); border-color: var(--coral-ink); color: #2a130b; font-weight: 600; }
+  .btn-primary:hover { background: #e09a83; }
+
+  .card {
+    background: var(--paper); border: 1px solid var(--line);
+    border-left: 4px solid var(--petrol);
+    border-radius: 0.5rem; padding: 0.7rem 0.8rem; margin-bottom: 0.6rem;
+  }
+  .card-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.6rem; }
+  .card h3 { font-size: 0.95rem; margin: 0; line-height: 1.3; }
+  .card .ref { font-size: 0.72rem; color: var(--muted); }
+  .meta { margin: 0.3rem 0 0; font-size: 0.8rem; color: var(--muted); }
+  .assign {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: 0.5rem; margin-top: 0.55rem;
+  }
+  .field { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.78rem; color: var(--muted); }
+  .field select {
+    font: inherit; font-size: 0.85rem; color: var(--ink);
+    padding: 0.3rem 0.35rem; border: 1px solid var(--line); border-radius: 0.35rem;
+    background: #fffdf6; min-width: 0;
+  }
+  .field select:focus-visible { outline: 2px solid var(--coral); outline-offset: 1px; }
+  .hint { margin: 0.45rem 0 0; font-size: 0.72rem; color: var(--muted); }
+  .hint b { color: var(--coral-ink); font-weight: 600; }
+
+  #excluded-list { list-style: none; margin: 0; padding: 0; }
+  #excluded-list li {
+    font-size: 0.8rem; padding: 0.4rem 0; border-bottom: 1px dashed var(--line);
+  }
+  #excluded-list li:last-child { border-bottom: 0; }
+  #excluded-list .why { display: block; color: var(--muted); font-size: 0.72rem; }
+
+  .empty { font-size: 0.82rem; color: var(--muted); font-style: italic; }
+
+  .counts { font-size: 0.8rem; color: var(--muted); margin: 0 0 0.5rem; }
+  pre {
+    margin: 0; padding: 0.7rem 0.8rem; max-height: 19rem; overflow: auto;
+    background: var(--petrol-deep); color: #e9f2ee; border-radius: 0.5rem;
+    font-size: 0.72rem; line-height: 1.45; tab-size: 2;
+    white-space: pre-wrap; overflow-wrap: break-word; word-break: break-word;
+  }
+  .export-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.7rem; align-items: center; }
+  #export-status { font-size: 0.78rem; color: var(--coral-ink); min-height: 1.2em; }
+
+  .keys {
+    margin-top: 1rem; font-size: 0.72rem; color: var(--muted);
+    border-top: 1px solid var(--line); padding-top: 0.6rem;
+  }
+  .keys kbd {
+    font: inherit; background: var(--paper); border: 1px solid var(--line);
+    border-bottom-width: 2px; border-radius: 0.3rem; padding: 0 0.3rem;
+  }
+  footer {
+    margin-top: 1.2rem; font-size: 0.72rem; color: var(--muted);
+    border-top: 1px solid var(--line); padding-top: 0.6rem;
+  }
+  @media (max-width: 26rem) {
+    .assign { grid-template-columns: 1fr; }
+    .flow { gap: 0.25rem 0.6rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#topics-fieldset">Skip to topic filter</a>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="kicker">Null Current · NUL-24 pilot · synthetic data · offline</p>
+    <h1>Tender Alert Router — operator preview</h1>
+    <p class="sub">Try the workflow a bid team would repeat weekly: pick the topics in scope, route each matched tender to an owner, record a pursue / watch / pass decision, then export the assignment digest as JSON.</p>
+    <ol class="flow">
+      <li><b>1</b> Pick topics</li>
+      <li><b>2</b> Set owner &amp; decision</li>
+      <li><b>3</b> Export the digest</li>
+    </ol>
+  </div>
+</header>
+
+<div class="wrap">
+  <main>
+    <section id="topics" aria-labelledby="topics-h">
+      <fieldset id="topics-fieldset">
+        <legend><h2 id="topics-h">Topics in scope</h2></legend>
+        <div class="chips" id="topics-list"></div>
+        <div class="topic-tools">
+          <button type="button" class="btn" id="btn-select-all">Select all</button>
+          <button type="button" class="btn" id="btn-clear">Clear</button>
+          <button type="button" class="btn" id="btn-reset">Reset pilot defaults</button>
+        </div>
+      </fieldset>
+    </section>
+
+    <section id="matches" aria-labelledby="matches-h">
+      <h2 id="matches-h">Matched tenders</h2>
+      <div id="match-list"></div>
+    </section>
+
+    <section id="excluded" aria-labelledby="excluded-h">
+      <h2 id="excluded-h">Excluded / no match</h2>
+      <ul id="excluded-list"></ul>
+      <p class="empty" id="excluded-empty" hidden>No excluded notices — every tender matches the selected topics.</p>
+    </section>
+
+    <section id="digest" aria-labelledby="digest-h">
+      <h2 id="digest-h">Assignment digest (live)</h2>
+      <p class="counts" id="digest-counts"></p>
+      <pre id="digest-json" tabindex="0" aria-label="Assignment digest as JSON"></pre>
+      <div class="export-row">
+        <button type="button" class="btn btn-primary" id="btn-download">Download JSON</button>
+        <button type="button" class="btn" id="btn-copy">Copy JSON</button>
+        <span id="export-status" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <p class="keys">Keyboard: <kbd>/</kbd> jump to topics · <kbd>e</kbd> download · <kbd>c</kbd> copy · <kbd>Tab</kbd> and arrow keys reach every control · shortcuts pause while a control is focused.</p>
+  </main>
+
+  <footer>
+    NUL-24 operator preview for the Tender Alert Router validation pilot.
+    The three notices are the synthetic fixtures from <code>fixtures/</code> in this directory.
+    No dependencies, no external calls, nothing is published. Digest fields match the NUL-21 exercise digest.
+  </footer>
+</div>
+
+<noscript><p class="wrap">This preview needs JavaScript to route tenders and build the digest. All data stays in this file.</p></noscript>
+
+<script>
+var TenderPreviewCore = (function () {
+  "use strict";
+  var FIXTURES = [
+    {
+      "id": "2026/S 001-000001",
+      "title": "Framework contract for cybersecurity audits of information systems",
+      "buyer": "European Agency for Digital Safety (synthetic)",
+      "cpv": ["72000000"],
+      "topics": ["cybersecurity", "audit", "IT services"],
+      "value_eur": 120000,
+      "deadline": "2026-12-15",
+      "published": "2026-11-01",
+      "procedure": "Open procedure"
+    },
+    {
+      "id": "2026/S 001-000002",
+      "title": "Provision of cloud hosting and platform services",
+      "buyer": "Central Public Administration (synthetic)",
+      "cpv": ["72500000"],
+      "topics": ["cloud hosting", "infrastructure", "IT services"],
+      "value_eur": 500000,
+      "deadline": "2027-01-20",
+      "published": "2026-11-05",
+      "procedure": "Restricted procedure"
+    },
+    {
+      "id": "2026/S 001-000003",
+      "title": "Supply and delivery of office furniture",
+      "buyer": "Regional Ministry of Works (synthetic)",
+      "cpv": ["39100000"],
+      "topics": ["furniture", "office supplies"],
+      "value_eur": 30000,
+      "deadline": "2026-11-10",
+      "published": "2026-10-20",
+      "procedure": "Open procedure"
+    }
+  ];
+
+  var DEFAULT_TOPICS = ["cybersecurity", "cloud hosting"];
+  var OWNER_RULES = [
+    { topic: "cybersecurity", owner: "Alex (Security Lead)" },
+    { topic: "cloud hosting", owner: "Sam (Platform Lead)" }
+  ];
+  var DECISIONS = ["pursue", "watch", "pass"];
+
+  function allTopics(tenders) {
+    var seen = {};
+    var list = [];
+    (tenders || FIXTURES).forEach(function (t) {
+      t.topics.forEach(function (topic) {
+        if (!seen[topic]) { seen[topic] = true; list.push(topic); }
+      });
+    });
+    return list.sort();
+  }
+
+  function suggestOwner(tender) {
+    for (var i = 0; i < OWNER_RULES.length; i++) {
+      if (tender.topics.indexOf(OWNER_RULES[i].topic) !== -1) {
+        return OWNER_RULES[i].owner;
+      }
+    }
+    return null;
+  }
+
+  function ruleHint(tender) {
+    if (tender.value_eur <= 150000) return "pursue";
+    if (tender.value_eur >= 400000) return "watch";
+    return "pass";
+  }
+
+  function filterTenders(tenders, selectedTopics) {
+    var scope = (selectedTopics || []).slice().sort();
+    var matched = [];
+    var excluded = [];
+    (tenders || FIXTURES).forEach(function (t) {
+      var hit = false;
+      for (var i = 0; i < t.topics.length; i++) {
+        if (scope.indexOf(t.topics[i]) !== -1) { hit = true; break; }
+      }
+      if (hit) {
+        matched.push(t);
+      } else {
+        excluded.push({
+          tender: t,
+          reasons: [
+            "topics " + JSON.stringify(t.topics) +
+              " outside selected scope " + JSON.stringify(scope)
+          ]
+        });
+      }
+    });
+    return { matched: matched, excluded: excluded, scope: scope };
+  }
+
+  function computeDigest(tenders, selectedTopics, choices, opts) {
+    choices = choices || {};
+    var today = (opts && opts.generatedOn) || new Date().toISOString().slice(0, 10);
+    var r = filterTenders(tenders, selectedTopics);
+    var matched = r.matched.map(function (t) {
+      var c = choices[t.id] || {};
+      return {
+        id: t.id,
+        title: t.title,
+        buyer: t.buyer,
+        value_eur: t.value_eur,
+        deadline: t.deadline,
+        owner: (c.owner !== undefined) ? c.owner : suggestOwner(t),
+        decision: (c.decision !== undefined) ? c.decision : null
+      };
+    });
+    var excluded = r.excluded.map(function (e) {
+      return { id: e.tender.id, title: e.tender.title, reasons: e.reasons.slice() };
+    });
+    return {
+      generated_on: today,
+      in_scope_topics: r.scope,
+      matched: matched,
+      excluded: excluded
+    };
+  }
+
+  return {
+    FIXTURES: FIXTURES,
+    DEFAULT_TOPICS: DEFAULT_TOPICS.slice(),
+    OWNER_RULES: OWNER_RULES,
+    DECISIONS: DECISIONS.slice(),
+    OWNERS: OWNER_RULES.map(function (r) { return r.owner; }),
+    allTopics: allTopics,
+    suggestOwner: suggestOwner,
+    ruleHint: ruleHint,
+    filterTenders: filterTenders,
+    computeDigest: computeDigest
+  };
+})();
+
+if (typeof document !== "undefined" && document.getElementById) {
+  (function () {
+    "use strict";
+    var core = TenderPreviewCore;
+    var state = {
+      topics: core.DEFAULT_TOPICS.slice(),
+      choices: {} /* tender id -> { owner, decision } */
+    };
+    var lastMatchedIds = null;
+
+    var topicsList = document.getElementById("topics-list");
+    var matchList = document.getElementById("match-list");
+    var excludedList = document.getElementById("excluded-list");
+    var excludedEmpty = document.getElementById("excluded-empty");
+    var digestPre = document.getElementById("digest-json");
+    var digestCounts = document.getElementById("digest-counts");
+    var exportStatus = document.getElementById("export-status");
+
+    function el(tag, cls, text) {
+      var node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (text !== undefined && text !== null) node.textContent = text;
+      return node;
+    }
+
+    function fmtEUR(v) {
+      return "EUR " + v.toLocaleString("en-GB");
+    }
+
+    function chosenOwner(id, tender) {
+      var c = state.choices[id];
+      if (c && c.owner !== undefined && c.owner !== null) return c.owner;
+      return core.suggestOwner(tender);
+    }
+
+    /* --- topics --- */
+    function renderTopics() {
+      topicsList.textContent = "";
+      core.allTopics().forEach(function (topic) {
+        var count = core.FIXTURES.filter(function (t) {
+          return t.topics.indexOf(topic) !== -1;
+        }).length;
+        var chip = el("label", "chip");
+        var box = document.createElement("input");
+        box.type = "checkbox";
+        box.value = topic;
+        box.checked = state.topics.indexOf(topic) !== -1;
+        box.id = "topic-" + topic.replace(/[^a-z0-9]+/g, "-");
+        var pill = el("span", null, topic);
+        pill.appendChild(document.createTextNode(" "));
+        pill.appendChild(el("small", null, "×" + count));
+        chip.appendChild(box);
+        chip.appendChild(pill);
+        topicsList.appendChild(chip);
+      });
+    }
+
+    function syncTopicsFromDOM() {
+      var picked = [];
+      var boxes = topicsList.querySelectorAll("input[type=checkbox]");
+      for (var i = 0; i < boxes.length; i++) {
+        if (boxes[i].checked) picked.push(boxes[i].value);
+      }
+      state.topics = picked;
+    }
+
+    /* --- matched cards --- */
+    function ownerSelect(tender) {
+      var wrap = el("label", "field");
+      wrap.appendChild(el("span", null, "Owner"));
+      var sel = document.createElement("select");
+      sel.className = "owner-select";
+      sel.setAttribute("data-id", tender.id);
+      sel.id = "owner-" + tender.id.replace(/[^a-z0-9]+/gi, "");
+      var opts = [""].concat(core.OWNERS);
+      opts.forEach(function (value) {
+        var o = document.createElement("option");
+        o.value = value;
+        o.textContent = value === "" ? "Unassigned" : value;
+        sel.appendChild(o);
+      });
+      sel.value = chosenOwner(tender.id, tender) || "";
+      wrap.appendChild(sel);
+      return wrap;
+    }
+
+    function decisionSelect(tender) {
+      var wrap = el("label", "field");
+      wrap.appendChild(el("span", null, "Decision"));
+      var sel = document.createElement("select");
+      sel.className = "decision-select";
+      sel.setAttribute("data-id", tender.id);
+      sel.id = "decision-" + tender.id.replace(/[^a-z0-9]+/gi, "");
+      var c = state.choices[tender.id];
+      var opts = [""].concat(core.DECISIONS);
+      opts.forEach(function (value) {
+        var o = document.createElement("option");
+        o.value = value;
+        o.textContent = value === "" ? "— decide —" : value;
+        sel.appendChild(o);
+      });
+      sel.value = (c && c.decision) ? c.decision : "";
+      wrap.appendChild(sel);
+      return wrap;
+    }
+
+    function renderMatches(matched) {
+      matchList.textContent = "";
+      if (matched.length === 0) {
+        var scopeEmpty = state.topics.length === 0;
+        matchList.appendChild(el("p", "empty", scopeEmpty
+          ? "No topics selected — check at least one topic above to route tenders."
+          : "No tenders match the selected topics."));
+        return;
+      }
+      matched.forEach(function (t) {
+        var card = el("article", "card");
+        var head = el("div", "card-head");
+        head.appendChild(el("h3", null, t.title));
+        head.appendChild(el("span", "ref", t.id));
+        card.appendChild(head);
+        card.appendChild(el("p", "meta",
+          t.buyer + " · " + t.procedure + " · " + fmtEUR(t.value_eur) +
+          " · deadline " + t.deadline));
+        card.appendChild(el("p", "meta",
+          "topics: " + t.topics.join(", ")));
+        var assign = el("div", "assign");
+        assign.appendChild(ownerSelect(t));
+        assign.appendChild(decisionSelect(t));
+        card.appendChild(assign);
+        card.appendChild(el("p", "hint",
+          "auto-route: " + (core.suggestOwner(t) || "no rule — assign manually") +
+          " · rule hint: " + core.ruleHint(t)));
+        matchList.appendChild(card);
+      });
+    }
+
+    function renderExcluded(excluded) {
+      excludedList.textContent = "";
+      if (excluded.length === 0) {
+        excludedEmpty.hidden = false;
+        return;
+      }
+      excludedEmpty.hidden = true;
+      excluded.forEach(function (e) {
+        var li = el("li");
+        li.appendChild(document.createTextNode(e.tender.title + " (" + e.tender.id + ")"));
+        li.appendChild(el("span", "why", e.reasons.join("; ")));
+        excludedList.appendChild(li);
+      });
+    }
+
+    function currentDigest() {
+      return core.computeDigest(core.FIXTURES, state.topics, state.choices);
+    }
+
+    function renderDigest() {
+      var digest = currentDigest();
+      digestPre.textContent = JSON.stringify(digest, null, 2);
+      var decided = digest.matched.filter(function (m) {
+        return m.decision !== null;
+      }).length;
+      digestCounts.textContent =
+        digest.matched.length + " matched · " +
+        decided + " with a decision · " +
+        digest.excluded.length + " excluded · " +
+        "scope: " + (digest.in_scope_topics.join(", ") || "none");
+    }
+
+    function fullRender() {
+      var r = core.filterTenders(core.FIXTURES, state.topics);
+      var ids = r.matched.map(function (t) { return t.id; }).join("|");
+      if (ids !== lastMatchedIds) {
+        renderMatches(r.matched);
+        lastMatchedIds = ids;
+      }
+      renderExcluded(r.excluded);
+      renderDigest();
+    }
+
+    function setStatus(msg) {
+      exportStatus.textContent = msg;
+    }
+
+    function downloadJSON() {
+      var text = digestPre.textContent;
+      try {
+        var blob = new Blob([text], { type: "application/json" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "tender-digest.json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+        setStatus("Downloaded tender-digest.json (" + text.length + " bytes).");
+      } catch (err) {
+        setStatus("Download not available here — copy the JSON preview instead.");
+      }
+    }
+
+    function copyJSON() {
+      var text = digestPre.textContent;
+      function ok() { setStatus("Digest JSON copied to clipboard."); }
+      function fallback() {
+        var done = false;
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          done = document.execCommand("copy");
+          ta.remove();
+        } catch (err) { /* leave done false */ }
+        setStatus(done
+          ? "Digest JSON copied to clipboard."
+          : "Copy failed — select the JSON preview manually.");
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(ok, fallback);
+      } else {
+        fallback();
+      }
+    }
+
+    function setAllTopics(want) {
+      var boxes = topicsList.querySelectorAll("input[type=checkbox]");
+      for (var i = 0; i < boxes.length; i++) boxes[i].checked = want;
+      syncTopicsFromDOM();
+      fullRender();
+    }
+
+    topicsList.addEventListener("change", function (ev) {
+      if (ev.target && ev.target.type === "checkbox") {
+        syncTopicsFromDOM();
+        fullRender();
+      }
+    });
+
+    matchList.addEventListener("change", function (ev) {
+      var sel = ev.target;
+      if (!sel || sel.tagName !== "SELECT") return;
+      var id = sel.getAttribute("data-id");
+      if (!id) return;
+      if (!state.choices[id]) state.choices[id] = {};
+      if (sel.className.indexOf("owner-select") !== -1) {
+        state.choices[id].owner = sel.value || null;
+      } else if (sel.className.indexOf("decision-select") !== -1) {
+        state.choices[id].decision = sel.value || null;
+      }
+      renderDigest();
+    });
+
+    document.getElementById("btn-select-all").addEventListener("click", function () {
+      setAllTopics(true);
+    });
+    document.getElementById("btn-clear").addEventListener("click", function () {
+      setAllTopics(false);
+    });
+    document.getElementById("btn-reset").addEventListener("click", function () {
+      state.topics = core.DEFAULT_TOPICS.slice();
+      state.choices = {};
+      renderTopics();
+      lastMatchedIds = null;
+      fullRender();
+      setStatus("Pilot defaults restored.");
+    });
+    document.getElementById("btn-download").addEventListener("click", downloadJSON);
+    document.getElementById("btn-copy").addEventListener("click", copyJSON);
+
+    document.addEventListener("keydown", function (ev) {
+      var tag = ev.target && ev.target.tagName ? ev.target.tagName : "";
+      if (/^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(tag)) return;
+      if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+      if (ev.key === "/") {
+        ev.preventDefault();
+        var first = topicsList.querySelector("input[type=checkbox]");
+        if (first) first.focus();
+      } else if (ev.key === "e" || ev.key === "E") {
+        ev.preventDefault();
+        downloadJSON();
+      } else if (ev.key === "c" || ev.key === "C") {
+        ev.preventDefault();
+        copyJSON();
+      }
+    });
+
+    renderTopics();
+    fullRender();
+  })();
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = TenderPreviewCore;
+}
+</script>
+</body>
+</html>
