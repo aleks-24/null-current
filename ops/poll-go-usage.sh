@@ -20,6 +20,10 @@ timeout 40 "$profile/bin/opencode" api --standalone GET /api/experimental/usage/
   | python3 "$profile/check-go-usage.py" --console-json > "$snapshot" || test -s "$snapshot"
 mv -f -- "$snapshot" "$profile/latest.json"
 
+if [ -s "$profile/routing.json" ]; then
+  python3 "$profile/route-go-models.py" "$profile" || true
+fi
+
 if [ -n "$runner" ]; then
   secrets="$HOME/null-current/secrets"
   { printf '[%s]:2222 ' "$runner"; cat "$secrets/runner_host_ed25519.pub"; } > "$known_hosts"

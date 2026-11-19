@@ -18,4 +18,6 @@ Architect owns the decisions. The installed Paperclip permission `agents:configu
 
 Trial model changes on the same scoped task, starting commit, and time limit. Use an independent verdict, elapsed time, founder minutes, and available allowance data. Keep proven assignments when the catalog changes without a clear improvement.
 
-The host runs `ops/poll-go-usage.sh` at 09:00, 13:00, 17:00 and 21:00 Amsterdam time once the Console session is authorized. It reads the 5-hour, weekly and monthly windows without model requests. Use `/workspace/.null-current-go-usage.json` on the runner and treat a missing, unknown, or over-12-hour-old reading as unknown. Keep Extra Usage off. At 80%, preserve capacity for urgent fixes. At a confirmed limit, queue Go work until the affected windows reset or use an eligible free model.
+The host polls the 5-hour, weekly and monthly windows every five minutes without model requests. A private routine trigger delivers confirmed quota changes to a deterministic Paperclip process using a short-lived run token. At a limit it selects the verified zero-retention `opencode/deepseek-v4.1-flash-free` route for designated Office agents. When all limits clear it restores their prior Go models. Missing or stale readings leave assignments alone. At 80%, preserve Go capacity for urgent work. Keep Extra Usage off.
+
+Independent Reviewer has a 12-minute execution cap for rendered reviews. Supply the exact candidate, screenshots and deterministic checks before dispatch. Save the verdict early enough to survive the cap.
