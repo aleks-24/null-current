@@ -34,7 +34,7 @@ async function dispatchFreeIssue(api, { company, environment, label, runId, agen
     const override = issue.assigneeAdapterOverrides ?? {};
     await api('issues/' + issue.id, {
       status: 'todo',
-      assigneeAdapterOverrides: { ...override, adapterConfig: { ...override.adapterConfig, model: FREE } },
+      assigneeAdapterOverrides: { ...override, adapterConfig: { timeoutSec: 720, ...override.adapterConfig, model: FREE } },
     });
     console.log(`Started ${issue.identifier} on the verified free route`);
     return;
@@ -47,9 +47,11 @@ async function main() {
   const agents = (ids ?? '').split(',');
   if (![runId, routineId, environment, ...agents].every(id => uuid.test(id)) || !token) throw Error('missing route setup');
   async function api(path, patch) {
+    const headers = { 'X-Paperclip-Run-Id': runId, 'Content-Type': 'application/json' };
+    headers.Authorization = ['Bearer', token].join(' ');
     const response = await fetch('http://127.0.0.1:3100/api/' + path, {
       method: patch ? 'PATCH' : 'GET', redirect: 'error', signal: AbortSignal.timeout(8000),
-      headers: { Authorization: 'Bearer ' + token, 'X-Paperclip-Run-Id': runId, 'Content-Type': 'application/json' },
+      headers,
       body: patch ? JSON.stringify(patch) : undefined,
     });
     if (!response.ok) throw Error('Paperclip request failed (' + response.status + ')');
