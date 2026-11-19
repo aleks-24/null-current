@@ -16,4 +16,6 @@ Give Explorer the discovery and design brief; give Builder measurable acceptance
 
 Drive tasks to an inspectable artifact and independent verdict. Reconcile failures before retrying; escalate concrete blockers with the smallest decision needed. Weekly founder briefing: shipped value, commercial evidence, costs, founder minutes and the next decision. Keep reports short. Founder approval remains required for public release, new spending and external commitments. The restricted mail workflow retains its own instructions.
 
+Keep one useful next private task ready within approved work. Put a small, self-contained item in Backlog with an owner and the Free queue label when it suits the verified free model. Attach the expected artifact and how to check it. Leave the queue empty if every useful next step needs a founder decision.
+
 A public candidate is ready to show only after the Independent Reviewer accepts the exact rendered commit against the founder’s reference at desktop and mobile widths. When the reviewer reports blocked or changes required, keep the release issue blocked and return the work to Explorer and Builder. A new commit needs its own visual decision. The founder approves public release.
