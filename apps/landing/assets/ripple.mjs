@@ -3,7 +3,8 @@ Canvas UI Ripple (Vanilla WebGL) · David Haz
 MIT + Commons Clause · https://canvasui.dev/
 Source: https://canvasui.dev/r/ripple-vanilla.json
 Registry SHA-256: 7a83e6abd0af23d09c2549455df6f3f0ccee1d06a4aecc3020ffda4a12dcf7c7
-Retrieved 2026-11-20. Type annotations removed, with no renderer changes.
+Retrieved 2026-11-20. Type annotations removed. The local paintSource hook
+allows Ripple to refract a prepared image without experimental HTML capture.
 */
 const canvasDimensionLimits = new WeakMap                                                        ();
 
@@ -316,7 +317,7 @@ export function createRipple(
   options                = {},
 )                        {
   const config = { ...DEFAULTS, ...resolveOptions(DEFAULTS, options) };
-  const { source, content, output } = elements;
+  const { source, content, output, paintSource } = elements;
 
   const gl = output.getContext("webgl2", {
     alpha: true,
@@ -328,6 +329,7 @@ export function createRipple(
   if (!gl || gl.isContextLost()) return null;
 
   const sourceCtx = source.getContext("2d")                              ;
+  const hasImage = Boolean(sourceCtx && paintSource);
   const paintable = source                   ;
   const htmlInCanvas = Boolean(
     !isHtmlInCanvasBlocked() &&
@@ -422,7 +424,12 @@ export function createRipple(
       1,
       Math.max(0.05, content.clientWidth / Math.max(output.clientWidth, 1)),
     );
-    if (htmlInCanvas) {
+    if (hasImage) {
+      source.width = width;
+      source.height = height;
+      paintSource(sourceCtx, width, height);
+      contentDirty = true;
+    } else if (htmlInCanvas) {
       const sourceWidth = Math.max(1, Math.round(source.clientWidth * dpr));
       const sourceHeight = Math.max(1, Math.round(source.clientHeight * dpr));
       if (source.width !== sourceWidth|| source.height !== sourceHeight) {
@@ -436,7 +443,7 @@ export function createRipple(
   syncCanvasSize();
 
   function uploadContent() {
-    if (!htmlInCanvas || !contentDirty) return;
+    if (!contentDirty) return;
     contentDirty = false;
     gl .bindTexture(gl .TEXTURE_2D, contentTexture);
     gl .texImage2D(
@@ -501,7 +508,7 @@ export function createRipple(
     gl .uniform1f(uniforms.uRefraction, Math.max(config.refraction, 0) * dpr);
     gl .uniform1f(uniforms.uDispersion, Math.max(config.dispersion, 0));
     gl .uniform1f(uniforms.uShine, Math.max(config.shine, 0));
-    gl .uniform1f(uniforms.uHasContent, htmlInCanvas ? 1 : 0);
+    gl .uniform1f(uniforms.uHasContent, htmlInCanvas || hasImage ? 1 : 0);
     gl .uniform1f(uniforms.uMaxX, contentMaxX);
     gl .bindFramebuffer(gl .FRAMEBUFFER, null);
     gl .viewport(0, 0, output.width, output.height);

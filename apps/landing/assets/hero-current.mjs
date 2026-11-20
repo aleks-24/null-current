@@ -1,4 +1,5 @@
 const art = document.getElementById("current-art");
+const image = art.querySelector("img");
 const motion = matchMedia("(prefers-reduced-motion: no-preference)");
 let effect;
 let canvas;
@@ -13,27 +14,39 @@ function showStill() {
   introduction = effect = canvas = undefined;
 }
 
+function paintCrest(context, width, height) {
+  const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
+  const renderedWidth = image.naturalWidth * scale;
+  const renderedHeight = image.naturalHeight * scale;
+  context.drawImage(image, width - renderedWidth, (height - renderedHeight) / 2,
+    renderedWidth, renderedHeight);
+}
+
 async function showCurrent() {
   if (!pageActive || !motion.matches || effect) return;
   try {
     const { createRipple } = await import("./ripple.mjs");
+    await image.decode();
     if (!pageActive || !motion.matches || effect) return;
     canvas = document.createElement("canvas");
     canvas.className = "current-ripple";
     art.append(canvas);
 
-    // Use the overlay API. Leave all artwork and content in the normal DOM.
+    // Refract a copy of the artwork while the original image stays available.
     effect = createRipple({
       source: document.createElement("canvas"),
       content: art,
       output: canvas,
+      paintSource: paintCrest,
     }, {
-      amplitude: 1.35,
-      shine: .95,
-      speed: .82,
-      wavelength: 44,
-      rings: 3,
-      decay: 1.45,
+      amplitude: .8,
+      shine: .045,
+      dispersion: 0,
+      refraction: 52,
+      speed: .9,
+      wavelength: 116,
+      rings: 1.25,
+      decay: 1.9,
       trigger: "click",
       interval: 0,
     });
@@ -49,8 +62,7 @@ async function showCurrent() {
         introduction.disconnect();
         introduced = true;
         const { clientWidth: width, clientHeight: height } = art;
-        effect.splash(width * .72, height * .19, 1);
-        effect.splash(width * .44, height * .36, .48);
+        effect.splash(width * .61, height * .33, .95);
       }, { threshold: .22 });
       introduction.observe(art);
     }

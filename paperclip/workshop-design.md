@@ -13,4 +13,6 @@ The public pages share the palette and typography in `apps/landing/assets/site.c
 
 Organize the Workshop around cases where a visitor needs to make a decision. Each case carries its evidence and open question from a source into a comparison or other useful action, then names what would settle the remaining uncertainty. The first case uses Fleet Feet’s warehouse rollout. Keep the vendor observations distinct from the visitor’s matched trial data.
 
-A new public tool belongs in the main flow when it uses a case’s evidence or produces a result that the next step uses. Keep exploratory material under research until it makes that connection. The landing hero demonstrates the experience with a real outcome and source. Use Canvas UI Ripple on the existing artwork with a static HTML chart and a reduced-motion fallback.
+A new public tool belongs in the main flow when it uses a case’s evidence or produces a result that the next step uses. Keep exploratory material under research until it makes that connection. Lead the landing with the studio’s stacked wordmark and a continuous field of the founder’s artwork. Put the case below that introduction. Use Canvas UI Ripple to refract the artwork and keep a still fallback.
+
+For a new visual direction, compare still desktop and phone frames against the founder’s reference before choosing a composition. Record the most important visible weakness and where the user’s eye lands first. Ask the founder to accept the direction before treating functional checks as release evidence.

@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0E2F2E">
-  <title>Null Current — Evidence for technology decisions</title>
-  <meta name="description" content="Read the source behind a real warehouse rollout, compare two picking trials, and decide what to measure next.">
+  <title>Null Current — Independent software studio</title>
+  <meta name="description" content="An independent software studio publishing evidence on new technology and building tools to test it.">
   <link rel="canonical" href="https://nullcurrent.com/">
   <meta property="og:site_name" content="Null Current">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Null Current — Evidence for technology decisions">
-  <meta property="og:description" content="Read the source behind a real warehouse rollout, compare two picking trials, and decide what to measure next.">
+  <meta property="og:title" content="Null Current — Independent software studio">
+  <meta property="og:description" content="An independent software studio publishing evidence on new technology and building tools to test it.">
   <meta property="og:url" content="https://nullcurrent.com/">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:image" content="https://nullcurrent.com/assets/marble.jpg">
@@ -22,12 +22,11 @@
   <link rel="stylesheet" href="/assets/fieldwork.css">
   <script type="module" src="/assets/hero-current.mjs"></script>
 </head>
-<body id="top">
+<body id="top" class="studio-home">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="logo" href="/" aria-label="Null Current home">
       <img class="logo-mark" src="/assets/brand-mark.svg" width="218" height="116" alt="">
-      <img class="logo-word" src="/assets/wordmark.svg" width="581" height="166" alt="">
     </a>
     <nav aria-label="Main navigation">
       <a href="/workshop/">Workshop</a>
@@ -35,43 +34,33 @@
     </nav>
   </header>
   <main id="main" tabindex="-1">
-    <section class="fieldwork-hero" aria-labelledby="studio-title">
-      <div class="fieldwork-intro">
-        <p class="fieldwork-label">Tools for evaluating new technology</p>
-        <h1 id="studio-title">Find out what actually improved.</h1>
-        <p>Start with a real warehouse rollout. Check the source, compare two picking trials, and decide what to measure before you buy.</p>
-        <a class="fieldwork-action" href="/workshop/#fleet-feet">Follow the Fleet Feet case <span aria-hidden="true">↗</span></a>
+    <section class="studio-cover" aria-labelledby="studio-title">
+      <div class="current-art" id="current-art" aria-hidden="true">
+        <img src="/assets/brand-crest.jpg" width="740" height="730" alt="" fetchpriority="high">
       </div>
-      <figure class="current-figure" id="current-figure">
-        <div class="current-art" id="current-art" aria-hidden="true"></div>
-        <figcaption class="current-evidence">
-          <div>
-            <span class="fieldwork-label">Fleet Feet warehouse rollout</span>
-            <strong>Reported units picked per hour</strong>
-          </div>
-          <div class="current-reading">
-            <span>Earlier facility</span><strong>85</strong>
-            <span class="current-track" aria-hidden="true"><span class="current-fill current-fill--earlier"></span></span>
-          </div>
-          <div class="current-reading">
-            <span>New facility</span><strong>180</strong>
-            <span class="current-track" aria-hidden="true"><span class="current-fill current-fill--new"></span></span>
-          </div>
-          <div class="current-scale" aria-hidden="true"><span>0</span><span>200 units/hour</span></div>
-          <p>Fleet Feet changed warehouses, software and robots together. The figures show the combined rollout.</p>
-          <a href="https://locusrobotics.com/wp-content/uploads/2024/08/Fleet-Feet-and-Korber-Case-Study.pdf">Read the vendor case study <span aria-hidden="true">↗</span></a>
-        </figcaption>
-      </figure>
+      <div class="studio-intro wrap">
+        <h1 id="studio-title"><img src="/assets/brand-stack.svg" width="494" height="217" alt="Null Current"></h1>
+        <p>Independent software, built around evidence.</p>
+        <a class="fieldwork-action" href="/workshop/">Enter the Workshop <span aria-hidden="true">→</span></a>
+      </div>
     </section>
 
-    <section class="paper section fieldwork-flow" aria-labelledby="workflow-title">
-      <div class="wrap">
-        <h2 id="workflow-title">From a claim to your next trial</h2>
-        <ol class="fieldwork-steps">
-          <li><a href="/workshop/innovation/#panel-robotics">Check the evidence <span aria-hidden="true">↗</span></a><p>See where the numbers came from and what changed at the same time.</p></li>
-          <li><a href="/workshop/deployment-evidence/?case=fleet-feet#compare-title">Compare your trials <span aria-hidden="true">↗</span></a><p>Record the conditions and check whether the results can be compared.</p></li>
-          <li><a href="/workshop/#next-measurement">Plan the next measurement <span aria-hidden="true">↗</span></a><p>Take a short list of missing evidence into your next vendor conversation.</p></li>
-        </ol>
+    <section class="paper section studio-work" aria-labelledby="work-title">
+      <div class="wrap studio-feature">
+        <div>
+          <p class="fieldwork-label">In the Workshop</p>
+          <h2 id="work-title">What changed at Fleet Feet?</h2>
+          <p>Fleet Feet moved warehouses, changed its software and installed robots. What can its reported improvement tell another warehouse?</p>
+          <a class="studio-case-link" href="/workshop/#fleet-feet">Read the case and compare your own trials <span aria-hidden="true">→</span></a>
+        </div>
+        <figure class="studio-finding">
+          <div class="studio-values" aria-label="Reported picking throughput rose from 85 to 180 units per hour">
+            <div><span>Earlier facility</span><strong>85</strong></div>
+            <span class="studio-value-arrow" aria-hidden="true">→</span>
+            <div><span>New facility</span><strong>180</strong></div>
+          </div>
+          <figcaption>Reported units picked per hour <a href="https://locusrobotics.com/wp-content/uploads/2024/08/Fleet-Feet-and-Korber-Case-Study.pdf">Vendor case study</a></figcaption>
+        </figure>
       </div>
     </section>
 
