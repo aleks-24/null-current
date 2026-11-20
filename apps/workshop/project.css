@@ -14,31 +14,109 @@
 .back-link { margin-top: 2.4rem; padding-top: 1.1rem; border-top: 2px solid var(--petrol); }
 .back-link .text-link { color: var(--petrol); }
 
-/* Innovation Atlas — evidence dossiers */
-.dossier {
+/* Innovation Atlas — the 30-second evidence tool */
+.atlas-question {
+  margin-top: 1.1rem !important;
+  max-width: 24ch !important;
+  color: var(--cream) !important;
+  font-size: clamp(1.35rem, 3vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -.04em;
+}
+.atlas-switcher {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .9rem 1.4rem;
+  margin-top: 2rem;
+}
+.atlas-tab {
+  position: relative;
+  display: grid;
+  gap: .35rem;
+  min-height: 44px;
+  padding: 1.1rem 1.2rem 1.25rem;
+  border: 1px solid var(--rule);
+  border-top: 1px solid var(--rule);
+  background: #fffdf8;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+.atlas-tab::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--salmon);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms ease;
+}
+.atlas-tab.is-selected::before { transform: scaleX(1); }
+.atlas-tab.is-selected { background: var(--cream); }
+.atlas-tab strong { font-size: clamp(1.15rem, 2.4vw, 1.7rem); font-weight: 740; letter-spacing: -.04em; line-height: 1.08; }
+.atlas-tab-note { font-size: .9rem; color: #315956; }
+.atlas-panels { margin-top: 1.9rem; }
+.atlas-panel { display: none; }
+.atlas-panel.is-active {
   display: grid;
   grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
-  gap: 1.6rem 5rem;
-  margin-top: 2.8rem;
-  padding-top: 1.8rem;
+  grid-template-areas: "verdict rule" "verdict evidence" "verdict gap" "verdict actions";
+  column-gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: start;
   border-top: 1px solid var(--rule);
+  padding-top: 1.7rem;
 }
-.dossier-heading h3 { margin-block: .7rem 1rem; font-size: clamp(1.5rem, 3.5vw, 3rem); font-weight: 760; line-height: 1.03; letter-spacing: -.055em; }
-.dossier-heading > p:not(.eyebrow) {
-  padding-inline-start: 1.1rem;
-  border-inline-start: 3px solid var(--salmon);
-  font-size: 1.06rem;
-  line-height: 1.5;
+.atlas-verdict { grid-area: verdict; padding-right: clamp(0rem, 3vw, 2.5rem); }
+.atlas-verdict h3 {
+  margin-block: .55rem 1rem;
+  font-size: clamp(1.6rem, 3.6vw, 3rem);
+  font-weight: 770;
+  line-height: 1.03;
+  letter-spacing: -.055em;
 }
-.milestones { list-style: none; margin: 0; padding: 0 0 0 1.1rem; border-left: 1px solid var(--rule); }
-.milestones li { position: relative; padding: 0 0 1.7rem; }
-.milestones li::before { content: ""; position: absolute; top: .38rem; left: -1.33rem; width: .42rem; height: .42rem; background: var(--teal); border-radius: 50%; }
-.milestones li:last-child { padding-bottom: 0; }
-.milestones strong { display: block; font-size: 1.3rem; margin-block: .4rem .3rem; letter-spacing: -.02em; }
-.milestones p { margin-bottom: .35rem; }
-.milestones a, .related a { color: var(--petrol); font: 500 .82rem var(--mono); text-transform: none; }
-.milestones a:hover, .related a:hover { color: #275955; }
-.related { border-top: 1px solid var(--rule); margin-top: 2.8rem; padding-top: 1.2rem; display: flex; flex-wrap: wrap; gap: .5rem 2rem; }
+.atlas-answer { font-size: 1.06rem; line-height: 1.5; }
+.atlas-rule { grid-area: rule; height: 3px; margin-top: .5rem; background: var(--salmon); transform-origin: left; }
+.atlas-evidence { grid-area: evidence; margin-top: .7rem; }
+.atlas-findings { list-style: none; margin: .6rem 0 0; padding: 0; }
+.atlas-findings li { padding: 0 0 1.2rem 1rem; border-inline-start: 3px solid var(--teal); }
+.atlas-findings li:last-child { padding-bottom: 0; }
+.atlas-findings strong { display: block; font-size: 1.16rem; letter-spacing: -.02em; }
+.atlas-findings p { margin-block: .35rem .45rem; }
+.atlas-findings a, .atlas-also a, .atlas-gap a, .atlas-actions a, .related a { color: var(--petrol); font: 500 .82rem var(--mono); text-transform: none; }
+.atlas-findings a:hover, .atlas-also a:hover, .atlas-gap a:hover, .atlas-actions a:hover, .related a:hover { color: #275955; }
+.atlas-also { margin-top: 1.1rem; font-size: .86rem; color: #315956; }
+.atlas-gap {
+  grid-area: gap;
+  margin-top: 1.5rem;
+  padding: .4rem 0 .4rem 1rem;
+  border-inline-start: 3px dashed var(--teal);
+}
+.atlas-gap summary { cursor: pointer; font-weight: 700; min-height: 44px; }
+.atlas-gap summary:focus-visible { outline: 2px solid var(--petrol); outline-offset: 4px; }
+.atlas-gap p { max-width: 62ch; }
+.atlas-actions { grid-area: actions; margin-top: 1.4rem; }
+.atlas-copy { margin-top: 2rem; border-top: 2px solid var(--petrol); padding-top: 1.2rem; }
+.atlas-copy-status { min-height: 1.3rem; margin-top: .6rem; font: 500 .85rem/1.4 var(--mono); color: #275955; }
+.atlas-copy-fallback { width: 100%; margin-top: .6rem; padding: .6rem; border: 1px solid #49635c; background: var(--paper); color: var(--ink); font: .85rem/1.5 var(--mono); }
+.atlas-noscript { margin-top: 1.2rem; font: 500 .85rem/1.5 var(--mono); color: #315956; }
+.atlas-reveal, .atlas-rule { animation: none; }
+.atlas-panel.is-entering .atlas-reveal { animation: atlas-rise 420ms cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--atlas-delay, 0ms); }
+.atlas-panel.is-entering .step-1 { --atlas-delay: 0ms; }
+.atlas-panel.is-entering .step-2 { --atlas-delay: 90ms; }
+.atlas-panel.is-entering .step-3 { --atlas-delay: 180ms; }
+.atlas-panel.is-entering .atlas-rule { animation: atlas-rule 420ms cubic-bezier(.2,.7,.2,1) both; animation-delay: 60ms; }
+@keyframes atlas-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes atlas-rule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.related {
+  border-top: 1px solid var(--rule);
+  margin-top: 2.8rem;
+  padding-top: 1.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 2rem;
+}
 
 /* Shared tables and fields */
 .details { margin-top: 1.55rem; border-block: 1px solid var(--rule); padding-block: .4rem; }
@@ -123,8 +201,15 @@ thead th { border-bottom: 2px solid var(--petrol); font: 500 .78rem var(--mono);
 .policy-results :is(td, th) { font-variant-numeric: tabular-nums; }
 
 @media (max-width: 46rem) {
-  .dossier, .sandbox { grid-template-columns: 1fr; }
+  .sandbox { grid-template-columns: 1fr; }
   .vendor-fields { grid-template-columns: 1fr; }
+  .atlas-switcher { grid-template-columns: 1fr; }
+  .atlas-panel.is-active {
+    grid-template-columns: 1fr;
+    grid-template-areas: "verdict" "rule" "evidence" "gap" "actions";
+  }
+  .atlas-verdict { padding-right: 0; }
+  .atlas-rule { margin-top: 1.4rem; }
 }
 @media (max-width: 36rem) {
   .forecast table { font-size: .78rem; }
