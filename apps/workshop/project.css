@@ -4,7 +4,7 @@
 .project-content p + p { margin-top: .9rem; }
 .project-content .intro + .actions { margin-top: 1.2rem; }
 .project-content .intro, .project-content .trial-note { max-width: 68ch; }
-.trial-note { color: #315956; }
+.trial-note { margin-top: 1.4rem; color: #315956; }
 .topic-nav { display: flex; flex-wrap: wrap; gap: .6rem 1.8rem; margin-top: 1.2rem; }
 .topic-nav .text-link { color: var(--petrol); }
 .at-a-glance { margin-top: 2rem; padding-top: 1.1rem; border-top: 3px solid var(--teal); }
