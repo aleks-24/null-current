@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0e2f2e">
+  <meta name="theme-color" content="#0E2F2E">
   <title>Forecast Lab — Null Current</title>
   <meta name="description" content="See what two models predicted, follow the sources that will settle each question, and record your own estimate.">
   <link rel="canonical" href="https://nullcurrent.com/workshop/forecasts/">
@@ -27,21 +27,25 @@
       <img class="logo-word" src="/assets/wordmark.svg" width="581" height="166" alt="">
     </a>
     <nav aria-label="Main navigation">
-      <a href="/workshop/">Projects <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></a>
-      <a href="/#manifesto">Manifesto</a>
+      <a href="/workshop/">projects <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></a>
+      <a href="/#manifesto">manifesto</a>
     </nav>
   </header>
   <main id="main" tabindex="-1">
     <header class="page-head page-head--forecast">
-      <p class="eyebrow"><a href="/workshop/">The Workshop</a></p>
+      <p class="eyebrow"><a href="/workshop/">The Workshop ↗</a></p>
       <h1>Forecast Lab</h1>
       <p>See what two models predicted, follow the sources that will settle each question, and record your own estimate.</p>
       <p class="eyebrow">3 questions open · first resolutions due by 28 February 2027</p>
       <a class="text-link" href="#forecast-title">See the three questions <span aria-hidden="true">↓</span></a>
+      <p class="field-note" aria-hidden="true"><span>NC-004 / Field notes</span><span class="plus">+</span></p>
     </header>
     <section class="paper section project-content" aria-labelledby="forecast-title">
       <div class="wrap">
-        <h2 class="section-title" id="forecast-title">Milestone questions</h2>
+        <div class="section-head">
+          <p class="eyebrow">Live benchmark</p>
+          <h2 class="section-title" id="forecast-title">Milestone questions</h2>
+        </div>
         <p class="intro">On 18 November 2026, two AI models — GLM 5.3 and Kimi K2.7 Code — received the same dated summary of the evidence and each gave a probability on three questions. Every question names the public source that will settle it.</p>
         <p>All three questions are still open, so each table shows <strong>Pending</strong> in the score column. When an outcome is recorded, the pending score is replaced with the model’s error and this page becomes the accuracy record — until then, no accuracy claim is possible.</p>
         <p>You can record your own chance of yes on any open question. It stays in your browser, is dated, and can be downloaded — so you can check yourself the same way we check the models.</p>
@@ -54,7 +58,6 @@
           <p>GLM 5.3 and Kimi K2.7 Code received the same dated summary of FDA consultations, IFR coverage and the quail decision. Each submitted an independent probability on 18 November 2026. We compare them with a fixed 50% baseline.</p>
           <p>Brier error is the squared difference between the forecast probability and the outcome. A lower value is better. Missing or inconclusive outcomes stay unscored.</p>
         </details>
-
         <details class="details" id="citations">
           <summary>Find the source behind a forecast</summary>
           <form id="citation-search">
@@ -66,13 +69,18 @@
           </form>
           <div id="citation-results" aria-live="polite"></div>
         </details>
+        <p class="back-link"><a class="text-link" href="/workshop/">Back to the Workshop ↑</a></p>
       </div>
     </section>
   </main>
   <footer>
     <div class="footer-inner">
       <a href="/">Null Current</a>
-      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      <nav aria-label="Footer">
+        <a href="/workshop/">The Workshop ↘</a>
+        <a href="#top">Back to top ↑</a>
+      </nav>
+      <p class="footer-note">Independent. Founder-owned.</p>
     </div>
   </footer>
 </body>
