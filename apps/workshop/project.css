@@ -4,6 +4,10 @@
 .project-content p + p { margin-top: .7rem; }
 .project-content .intro + .actions { margin-top: 1rem; }
 .topic-nav { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin-top: 1rem; }
+.at-a-glance { margin-top: 1.5rem; padding-top: .9rem; border-top: 3px solid var(--teal); }
+.at-a-glance h3 { margin-block: .9rem .35rem; font-size: 1.12rem; letter-spacing: -.02em; }
+.at-a-glance .choose { max-width: 63ch; font-weight: 620; }
+.row-action { margin-top: .55rem; font: .78rem var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--teal); }
 .dossier {
   display: grid;
   grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
