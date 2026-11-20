@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0E2F2E">
-  <title>Null Current — independent software studio</title>
-  <meta name="description" content="Null Current is an independent, founder-owned software studio. We build useful, affordable tools and show our work in public.">
+  <title>Null Current — Evidence for technology decisions</title>
+  <meta name="description" content="Read the source behind a real warehouse rollout, compare two picking trials, and decide what to measure next.">
   <link rel="canonical" href="https://nullcurrent.com/">
   <meta property="og:site_name" content="Null Current">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Null Current — independent software studio">
-  <meta property="og:description" content="Null Current is an independent, founder-owned software studio. We build useful, affordable tools and show our work in public.">
+  <meta property="og:title" content="Null Current — Evidence for technology decisions">
+  <meta property="og:description" content="Read the source behind a real warehouse rollout, compare two picking trials, and decide what to measure next.">
   <meta property="og:url" content="https://nullcurrent.com/">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:image" content="https://nullcurrent.com/assets/marble.jpg">
@@ -19,6 +19,8 @@
   <meta property="og:image:alt" content="A cream current flowing through deep petrol">
   <link rel="icon" href="/assets/brand-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/fieldwork.css">
+  <script type="module" src="/assets/hero-current.mjs"></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -28,30 +30,55 @@
       <img class="logo-word" src="/assets/wordmark.svg" width="581" height="166" alt="">
     </a>
     <nav aria-label="Main navigation">
-      <a href="/workshop/">projects <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></a>
-      <a href="/#manifesto">manifesto</a>
+      <a href="/workshop/">Workshop</a>
+      <a href="#manifesto">Manifesto</a>
     </nav>
   </header>
   <main id="main" tabindex="-1">
-    <section class="cover" aria-labelledby="studio-title">
-      <div class="cover-copy">
-        <p class="eyebrow">Independent software studio</p>
-        <h1 class="display-title" id="studio-title"><span>null</span><span>current</span></h1>
-        <p class="cover-subtitle">Independent software.<br>Unusual by design.</p>
-        <div class="actions">
-          <a class="button" href="/workshop/innovation/">Explore Innovation Atlas <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></a>
-          <a class="button button--outline" href="#manifesto">Read the manifesto <span aria-hidden="true">↓</span></a>
-        </div>
+    <section class="fieldwork-hero" aria-labelledby="studio-title">
+      <div class="fieldwork-intro">
+        <p class="fieldwork-label">Tools for evaluating new technology</p>
+        <h1 id="studio-title">Find out what actually improved.</h1>
+        <p>Start with a real warehouse rollout. Check the source, compare two picking trials, and decide what to measure before you buy.</p>
+        <a class="fieldwork-action" href="/workshop/#fleet-feet">Follow the Fleet Feet case <span aria-hidden="true">↗</span></a>
       </div>
-      <p class="field-note" aria-hidden="true"><span>NC-001 / Field notes</span><span class="plus">+</span></p>
+      <figure class="current-figure" id="current-figure">
+        <div class="current-art" id="current-art" aria-hidden="true"></div>
+        <figcaption class="current-evidence">
+          <div>
+            <span class="fieldwork-label">Fleet Feet warehouse rollout</span>
+            <strong>Reported units picked per hour</strong>
+          </div>
+          <div class="current-reading">
+            <span>Earlier facility</span><strong>85</strong>
+            <span class="current-track" aria-hidden="true"><span class="current-fill current-fill--earlier"></span></span>
+          </div>
+          <div class="current-reading">
+            <span>New facility</span><strong>180</strong>
+            <span class="current-track" aria-hidden="true"><span class="current-fill current-fill--new"></span></span>
+          </div>
+          <div class="current-scale" aria-hidden="true"><span>0</span><span>200 units/hour</span></div>
+          <p>Fleet Feet changed warehouses, software and robots together. The figures show the combined rollout.</p>
+          <a href="https://locusrobotics.com/wp-content/uploads/2024/08/Fleet-Feet-and-Korber-Case-Study.pdf">Read the vendor case study <span aria-hidden="true">↗</span></a>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="paper section fieldwork-flow" aria-labelledby="workflow-title">
+      <div class="wrap">
+        <h2 id="workflow-title">From a claim to your next trial</h2>
+        <ol class="fieldwork-steps">
+          <li><a href="/workshop/innovation/#panel-robotics">Check the evidence <span aria-hidden="true">↗</span></a><p>See where the numbers came from and what changed at the same time.</p></li>
+          <li><a href="/workshop/deployment-evidence/?case=fleet-feet#compare-title">Compare your trials <span aria-hidden="true">↗</span></a><p>Record the conditions and check whether the results can be compared.</p></li>
+          <li><a href="/workshop/#next-measurement">Plan the next measurement <span aria-hidden="true">↗</span></a><p>Take a short list of missing evidence into your next vendor conversation.</p></li>
+        </ol>
+      </div>
     </section>
 
     <section class="paper section" id="manifesto" aria-labelledby="manifesto-title">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">Manifesto — plain language</p>
-          <h2 class="section-title" id="manifesto-title">Five commitments.</h2>
-          <p class="intro">How we run the studio, without the fine print.</p>
+          <h2 class="section-title" id="manifesto-title">The manifesto</h2>
         </div>
         <ol class="commitments">
           <li><span class="eyebrow">01</span><div><h3>Useful before clever.</h3><p>We make software that helps people understand what is changing and decide what to do next.</p></div></li>
@@ -63,19 +90,6 @@
       </div>
     </section>
 
-    <section class="band section" aria-labelledby="workshop-title">
-      <div class="wrap band-grid">
-        <div>
-          <p class="eyebrow">Current project</p>
-          <h2 class="section-title" id="workshop-title">The Workshop<span class="period">.</span></h2>
-        </div>
-        <div>
-          <p>A public index of everything Null Current builds. Each project states what it does and where it stands — open to anyone, before it's finished.</p>
-          <p class="status">In development</p>
-          <a class="button button--outline" href="/workshop/">Open the project index <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></a>
-        </div>
-      </div>
-    </section>
   </main>
   <footer>
     <div class="footer-inner">

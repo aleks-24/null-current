@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0E2F2E">
   <title>Deployment Evidence — Null Current</title>
-  <meta name="description" content="Turn two matched picking trials into a one-page brief for your buying team: picks per hour, interventions per shift, and the gaps in the evidence.">
+  <meta name="description" content="Compare picking rates and staff interventions across two warehouse trials. See what was measured and which conditions still need checking.">
   <link rel="canonical" href="https://nullcurrent.com/workshop/deployment-evidence/">
   <meta property="og:site_name" content="Null Current">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Deployment Evidence — Null Current">
-  <meta property="og:description" content="Turn two matched picking trials into a one-page brief for your buying team: picks per hour, interventions per shift, and the gaps in the evidence.">
+  <meta property="og:description" content="Compare picking rates and staff interventions across two warehouse trials. See what was measured and which conditions still need checking.">
   <meta property="og:url" content="https://nullcurrent.com/workshop/deployment-evidence/">
   <meta property="og:image" content="https://nullcurrent.com/assets/marble.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -34,34 +34,53 @@
   <main id="main" tabindex="-1">
     <header class="page-head page-head--deployment">
       <p class="eyebrow"><a href="/workshop/">The Workshop</a></p>
-      <h1>Deployment Evidence</h1>
-      <p>Turn two matched picking trials into a one-page brief for your buying team: picks per hour, interventions per shift, and the gaps in the evidence.</p>
-      <p class="eyebrow">Worked example on the page · numbers are invented</p>
-      <a class="text-link" href="#compare-title">Try the example <span aria-hidden="true">↓</span></a>
-      <p class="field-note" aria-hidden="true"><span>NC-005 / Field notes</span><span class="plus">+</span></p>
+      <h1>Compare picking trials</h1>
+      <p>See how many accepted picks and staff interventions each setup recorded per hour. Save the conditions and source links with the result.</p>
+      <a class="text-link" href="#compare-title">Open the comparison</a>
     </header>
     <section class="paper section project-content" aria-labelledby="compare-title">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">Comparison tool</p>
-          <h2 class="section-title" id="compare-title">Compare two systems</h2>
+          <h2 class="section-title" id="compare-title">Enter two trials</h2>
         </div>
-        <p class="intro">The page opens on a worked example: a warehouse choosing between two systems for mixed-item case picking, with a four-hour trial of each. Two comparable trials tell you two things — picks per hour sustained and how often people had to step in. Integration cost, safety record and uptime over weeks are not on this page; record them from your own trials before deciding. It compares what you measured; it cannot pick a vendor for you.</p>
+        <p class="intro" id="fleet-feet-context" hidden>From the <a href="../innovation/#panel-robotics">Fleet Feet case</a>. The published figures describe two different facilities and software setups. Enter your own trial data below.</p>
         <div class="actions">
           <button class="button button--outline" id="load-example" type="button">Load example</button>
           <button class="button button--outline" id="blank-comparison" type="button">Start blank</button>
         </div>
-        <p class="trial-note">For your own trial: same task, same stock, same shift length. Leave anything you cannot substantiate blank; once you edit a field, the invented example no longer applies.</p>
-        <form id="comparison">
+        <p class="trial-note" id="trial-note">Use the same task, order mix, software, staffing and trial length. Leave any unmeasured value blank. The example uses invented data. Choose Start blank to enter your own results.</p>
+        <noscript><p>To compare by hand, divide each trial’s picks and interventions by its hours. Record any differences in trial conditions with those rates.</p></noscript>
+        <form id="comparison" aria-describedby="trial-note">
           <div class="vendor-fields">
-            <fieldset><legend>Vendor A</legend><label>System name<input name="systemA" type="text" maxlength="100" required></label><label>Picks per hour<input name="throughputA" type="number" min="0" step="any"></label><label>Human interventions per shift<input name="interventionsA" type="number" min="0" step="any"></label><label>Evidence link<input name="sourceA" type="url" maxlength="500"></label></fieldset>
-            <fieldset><legend>Vendor B</legend><label>System name<input name="systemB" type="text" maxlength="100" required></label><label>Picks per hour<input name="throughputB" type="number" min="0" step="any"></label><label>Human interventions per shift<input name="interventionsB" type="number" min="0" step="any"></label><label>Evidence link<input name="sourceB" type="url" maxlength="500"></label></fieldset>
+            <fieldset>
+              <legend>Trial A</legend>
+              <label>Setup name<input name="systemA" type="text" maxlength="100" required></label>
+              <label>Trial hours<input name="hoursA" type="number" min="0.01" step="any" inputmode="decimal"></label>
+              <label>Accepted picks<input name="picksA" type="number" min="0" step="1" inputmode="numeric"></label>
+              <label>Staff interventions<input name="interventionsA" type="number" min="0" step="1" inputmode="numeric"></label>
+              <label>Source link<input name="sourceA" type="url" maxlength="500"></label>
+            </fieldset>
+            <fieldset>
+              <legend>Trial B</legend>
+              <label>Setup name<input name="systemB" type="text" maxlength="100" required></label>
+              <label>Trial hours<input name="hoursB" type="number" min="0.01" step="any" inputmode="decimal"></label>
+              <label>Accepted picks<input name="picksB" type="number" min="0" step="1" inputmode="numeric"></label>
+              <label>Staff interventions<input name="interventionsB" type="number" min="0" step="1" inputmode="numeric"></label>
+              <label>Source link<input name="sourceB" type="url" maxlength="500"></label>
+            </fieldset>
           </div>
-          <button class="button" type="submit">Compare evidence <span aria-hidden="true">↓</span></button>
+          <label class="trial-conditions">Did the task, order mix, software and staffing match?
+            <select name="conditions">
+              <option value="unknown">Unknown</option>
+              <option value="matched">All four matched</option>
+              <option value="different">At least one differed</option>
+            </select>
+          </label>
+          <button class="button" type="submit">Compare trials</button>
         </form>
         <div class="vendor-results" id="comparison-results" aria-live="polite"></div>
         <button class="button button--outline" id="export-comparison" type="button" disabled>Download brief</button>
-        <p class="back-link"><a class="text-link" href="/workshop/">Back to the Workshop</a></p>
+        <p class="back-link"><a class="text-link" href="../#next-measurement">Plan the next measurement</a></p>
       </div>
     </section>
   </main>

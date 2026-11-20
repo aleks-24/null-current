@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0E2F2E">
   <title>The Workshop — Null Current</title>
-  <meta name="description" content="Evidence notes on cultivated meat and robotics, a live forecasting experiment, and a matched-trial comparison tool for warehouse automation.">
+  <meta name="description" content="Follow the Fleet Feet warehouse case from its published results to your own matched trial and the next measurement.">
   <link rel="canonical" href="https://nullcurrent.com/workshop/">
   <meta property="og:site_name" content="Null Current">
   <meta property="og:type" content="website">
   <meta property="og:title" content="The Workshop — Null Current">
-  <meta property="og:description" content="Evidence notes on cultivated meat and robotics, a live forecasting experiment, and a matched-trial comparison tool for warehouse automation.">
+  <meta property="og:description" content="Follow the Fleet Feet warehouse case from its published results to your own matched trial and the next measurement.">
   <meta property="og:url" content="https://nullcurrent.com/workshop/">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:image" content="https://nullcurrent.com/assets/marble.jpg">
@@ -19,6 +19,7 @@
   <meta property="og:image:alt" content="A cream current flowing through deep petrol">
   <link rel="icon" href="/assets/brand-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/fieldwork.css">
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -28,49 +29,43 @@
       <img class="logo-word" src="/assets/wordmark.svg" width="581" height="166" alt="">
     </a>
     <nav aria-label="Main navigation">
-      <a href="/workshop/" aria-current="page">projects <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></a>
+      <a href="/workshop/" aria-current="page">Workshop</a>
       <a href="/#manifesto">manifesto</a>
     </nav>
   </header>
   <main id="main" tabindex="-1">
-    <section class="page-head index-head" aria-labelledby="workshop-title">
-      <h1 id="workshop-title">The Workshop</h1>
-      <p>Three open projects: evidence notes on new technology, a live forecasting experiment, and a tool for comparing robotics trials.</p>
-      <div class="actions">
-        <a class="button" href="innovation/">Try Innovation Atlas</a>
-        <a class="text-link" href="#projects">Browse projects <span aria-hidden="true">↓</span></a>
-      </div>
-      <p class="field-note" aria-hidden="true"><span>NC-002 / Field notes</span><span class="plus">+</span></p>
-    </section>
-    <section class="paper section" id="projects" aria-labelledby="index-title" tabindex="-1">
+    <section class="section case-workbench" id="fleet-feet" aria-labelledby="workshop-title">
       <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">Project index</p>
-          <h2 class="section-title" id="index-title">Open to anyone, before it's finished.</h2>
-          <p class="intro">Each project states what it does, where it stands, and the evidence you can check yourself.</p>
+        <p class="fieldwork-label">The Workshop / Fleet Feet warehouse rollout</p>
+        <h1 id="workshop-title">Would the throughput gain hold on a matched shift?</h1>
+        <p class="intro">Fleet Feet and its vendors reported 85 units picked per hour at the earlier facility and 180 at the new facility. The move included a new warehouse system, ERP and 22 mobile robots.</p>
+        <p class="case-source">Use this case to see what the source supports, then record and compare measurements from your own trials.</p>
+      </div>
+    </section>
+    <section class="paper section fieldwork-flow" id="projects" aria-labelledby="index-title">
+      <div class="wrap">
+        <h2 id="index-title">Work through the case</h2>
+        <ol class="fieldwork-steps">
+          <li><a href="innovation/#panel-robotics">Check the evidence <span aria-hidden="true">↗</span></a><p>Inspect the published figures and copy a summary with its sources.</p></li>
+          <li><a href="deployment-evidence/?case=fleet-feet#compare-title">Compare your trials <span aria-hidden="true">↗</span></a><p>Enter your own measurements and see which conditions still need checking.</p></li>
+          <li><a href="#next-measurement">Plan the next measurement <span aria-hidden="true">↓</span></a><p>Ask for comparable observations before attributing the gain to the robots.</p></li>
+        </ol>
+      </div>
+    </section>
+    <section class="paper" id="next-measurement" aria-labelledby="measurement-title">
+      <div class="wrap">
+        <div class="case-panel">
+          <h2 id="measurement-title">What to ask the vendor for</h2>
+          <ol>
+            <li>Pick the same order mix using the same software and staffing plan for both setups.</li>
+            <li>Record trial hours, accepted picks and every staff intervention. Include the reason for each intervention.</li>
+            <li>Repeat on a typical shift. Record setup time, downtime and integration cost separately.</li>
+          </ol>
+          <p><a href="deployment-evidence/?case=fleet-feet#compare-title">Compare your trials</a></p>
         </div>
-        <div class="project-list">
-          <a class="project-row" href="innovation/">
-            <p class="eyebrow">Research explorer</p>
-            <h3>Innovation Atlas</h3>
-            <div class="row-copy"><p>Check the evidence for cultivated meat and warehouse robots, then copy a short summary with its sources.</p>
-            <p class="row-action">Explore the evidence</p></div>
-            <span class="project-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></span>
-          </a>
-          <a class="project-row" href="forecasts/">
-            <p class="eyebrow">Forecast benchmark</p>
-            <h3>Forecast Lab</h3>
-            <div class="row-copy"><p>Two AI models gave dated probabilities on three open questions on 18 November 2026. Read them, check each source, and record your own estimate.</p>
-            <p class="row-action">See the forecasts ↓</p></div>
-            <span class="project-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></span>
-          </a>
-          <a class="project-row" href="deployment-evidence/">
-            <p class="eyebrow">Evaluation tool</p>
-            <h3>Deployment Evidence</h3>
-            <div class="row-copy"><p>Turn two matched picking trials into a one-page brief for your buying team — picks per hour, interventions, and the gaps in the evidence.</p>
-            <p class="row-action">See the example ↓</p></div>
-            <span class="project-arrow" aria-hidden="true"><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></span>
-          </a>
+        <div class="case-panel">
+          <h2>Research experiments</h2>
+          <p><a href="forecasts/">Forecast Lab</a> logs dated predictions and the sources that will settle them.</p>
         </div>
       </div>
     </section>

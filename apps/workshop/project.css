@@ -203,7 +203,10 @@ thead th { border-bottom: 2px solid var(--petrol); font: 500 .78rem var(--mono);
 .vendor-fields legend { padding-inline: .4rem; font-weight: 740; letter-spacing: -.01em; }
 .vendor-fields label { display: grid; gap: .3rem; margin-bottom: .8rem; font: 500 .85rem var(--mono); }
 .vendor-fields label:last-child { margin-bottom: 0; }
+.trial-conditions { display: grid; gap: .45rem; margin-block: 1rem; max-width: 33rem; }
+.trial-conditions select { min-height: 44px; }
 .vendor-results { border-top: 3px solid var(--teal); padding-top: 1rem; margin-top: 1.6rem; overflow-wrap: anywhere; }
+.vendor-results:empty { display: none; }
 .vendor-results h3 { font-size: 1.4rem; letter-spacing: -.03em; }
 .vendor-results table { table-layout: fixed; }
 .vendor-results > .button { margin-top: 1rem; }

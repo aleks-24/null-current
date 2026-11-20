@@ -8,3 +8,9 @@ Explorer owns the proposal. Open the founder’s [visual guide](references/works
 - Coordinate with Independent Reviewer on the information each project needs. Give Builder the design direction with concrete layout and asset instructions after review.
 
 The public pages share the palette and typography in `apps/landing/assets/site.css`. The landing hero uses the original diagonal crest at or below its native width and the exported Neue Montreal wordmark. Body copy uses Inter and labels use IBM Plex Mono.
+
+## Connected Workshop direction
+
+Organize the Workshop around cases where a visitor needs to make a decision. Each case carries its evidence and open question from a source into a comparison or other useful action, then names what would settle the remaining uncertainty. The first case uses Fleet Feet’s warehouse rollout. Keep the vendor observations distinct from the visitor’s matched trial data.
+
+A new public tool belongs in the main flow when it uses a case’s evidence or produces a result that the next step uses. Keep exploratory material under research until it makes that connection. The landing hero demonstrates the experience with a real outcome and source. Use Canvas UI Ripple on the existing artwork with a static HTML chart and a reduced-motion fallback.

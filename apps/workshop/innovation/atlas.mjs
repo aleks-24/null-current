@@ -63,4 +63,14 @@ copyButton.addEventListener("click", async () => {
   }
 });
 
-show(active);
+function showFromLink() {
+  if (location.hash === "#panel-robotics") {
+    show("robotics");
+    document.getElementById("panel-robotics").scrollIntoView();
+  } else {
+    show(active);
+  }
+}
+
+addEventListener("hashchange", showFromLink);
+showFromLink();

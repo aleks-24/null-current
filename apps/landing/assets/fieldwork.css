@@ -1,0 +1,163 @@
+.fieldwork-hero {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5.5rem);
+  max-width: 96rem;
+  margin-inline: auto;
+  padding: clamp(2rem, 5vw, 5rem) var(--inset);
+}
+.fieldwork-intro h1 {
+  max-width: 10ch;
+  margin-block: .8rem 1.35rem;
+  font-size: clamp(3.65rem, 6.1vw, 7rem);
+  line-height: .91;
+  letter-spacing: -.075em;
+  font-weight: 760;
+  text-wrap: initial;
+}
+.fieldwork-label {
+  font: 500 .83rem/1.45 var(--mono);
+  color: #f1b5a4;
+}
+.fieldwork-intro > p:last-of-type {
+  max-width: 34ch;
+  font-size: clamp(1rem, 1.38vw, 1.19rem);
+}
+.fieldwork-action {
+  display: inline-flex;
+  gap: .8rem;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  margin-top: 1.6rem;
+  padding: .7rem 1rem;
+  color: var(--ink);
+  background: var(--salmon);
+  font-weight: 680;
+  text-decoration: none;
+}
+.fieldwork-action:hover { background: var(--cream); }
+.current-figure {
+  display: grid;
+  align-items: end;
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(28rem, 35vw, 36rem);
+  padding: clamp(1rem, 2vw, 1.8rem);
+  background: #153e3c;
+  border: 1px solid var(--light-rule);
+}
+.current-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: url("brand-crest.jpg") center 36% / cover no-repeat;
+}
+.current-ripple {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.current-evidence {
+  width: min(100%, 29rem);
+  padding: clamp(1.05rem, 2vw, 1.6rem);
+  background: #092725f5;
+  border-top: 2px solid var(--salmon);
+}
+.current-evidence > div:first-child strong {
+  display: block;
+  font-size: clamp(1.02rem, 1.5vw, 1.28rem);
+  letter-spacing: -.025em;
+}
+.current-reading {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: .28rem .9rem;
+  margin-top: .6rem;
+  font-size: .86rem;
+}
+.current-reading strong {
+  font: 560 1.27rem/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.current-track {
+  grid-column: 1 / -1;
+  background: #30504b;
+}
+.current-fill {
+  display: block;
+  height: .42rem;
+  background: #a3bdb0;
+}
+.current-fill--earlier { width: 42.5%; }
+.current-fill--new { width: 90%; background: var(--salmon); }
+.current-scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: .3rem;
+  color: #c3d2c7;
+  font: .72rem/1.35 var(--mono);
+}
+.current-evidence p { margin-top: .8rem; color: #dce8dd; font-size: .86rem; line-height: 1.5; }
+.current-evidence a {
+  display: inline-flex;
+  align-items: center;
+  gap: .6em;
+  min-height: 44px;
+  font-size: .82rem;
+}
+.fieldwork-flow { padding-block: clamp(2.3rem, 5vw, 4.5rem); }
+.fieldwork-flow h2,
+.case-workbench h1 {
+  font-size: clamp(2.25rem, 4.5vw, 4.2rem);
+  line-height: .98;
+  letter-spacing: -.06em;
+  font-weight: 760;
+}
+.fieldwork-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  padding: 0;
+  margin-top: 1.65rem;
+  list-style: none;
+}
+.fieldwork-steps li { border-top: 1px solid var(--rule); padding-block: .65rem 0; }
+.fieldwork-steps a {
+  display: inline-flex;
+  align-items: center;
+  gap: .65em;
+  min-height: 44px;
+  font-weight: 700;
+}
+.fieldwork-steps p { max-width: 34ch; }
+.fieldwork-flow + #manifesto .wrap { border-top: 1px solid var(--rule); padding-top: 2.4rem; }
+.fieldwork-flow + #manifesto { padding-top: 0; }
+.case-workbench { background: var(--petrol); padding-bottom: 2.5rem; }
+.case-workbench .intro { margin-block: 1.25rem; }
+.case-workbench h1 { margin-block-start: .6rem; max-width: 19ch; }
+.case-workbench .case-source { max-width: 64ch; color: #d9e5d8; }
+.case-workbench .case-source a { display: inline-flex; align-items: center; min-height: 44px; }
+.case-panel { border-top: 1px solid var(--rule); padding-block: 2rem; max-width: 75ch; }
+.case-panel h2 { font-size: clamp(1.65rem, 3vw, 2.7rem); line-height: 1.04; letter-spacing: -.045em; }
+.case-panel p, .case-panel ol { margin-top: .8rem; }
+.case-panel li + li { margin-top: .4rem; }
+
+@media (max-width: 56rem) {
+  .fieldwork-hero { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+  .fieldwork-intro h1 { max-width: 13ch; }
+  .current-figure { min-height: clamp(24rem, 62vw, 32rem); }
+}
+@media (max-width: 36rem) {
+  .fieldwork-intro h1 { font-size: clamp(2.8rem, 11vw, 3.65rem); }
+  .fieldwork-steps { grid-template-columns: minmax(0, 1fr); gap: .95rem; }
+  .current-figure { padding: .7rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .current-ripple { display: none; }
+}
