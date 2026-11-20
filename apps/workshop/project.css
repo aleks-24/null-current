@@ -14,16 +14,7 @@
 .back-link { margin-top: 2.4rem; padding-top: 1.1rem; border-top: 2px solid var(--petrol); }
 .back-link .text-link { color: var(--petrol); }
 
-/* Innovation Atlas — the 30-second evidence tool */
-.atlas-question {
-  margin-top: 1.1rem !important;
-  max-width: 24ch !important;
-  color: var(--cream) !important;
-  font-size: clamp(1.35rem, 3vw, 2.4rem);
-  font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -.04em;
-}
+/* Innovation Atlas */
 .atlas-switcher {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -77,12 +68,37 @@
   letter-spacing: -.055em;
 }
 .atlas-answer { font-size: 1.06rem; line-height: 1.5; }
+.atlas-throughput { margin: 1.4rem 0 1.1rem; max-width: 38rem; }
+.atlas-throughput figcaption { margin-bottom: .9rem; font-weight: 650; }
+.atlas-throughput-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .28rem 1rem;
+  align-items: baseline;
+  margin-bottom: .75rem;
+}
+.atlas-throughput-row strong { font-variant-numeric: tabular-nums; }
+.atlas-throughput-track {
+  grid-column: 1 / -1;
+  min-height: .7rem;
+  background: rgb(45 107 105 / 16%);
+  border-inline-start: 1px solid var(--petrol);
+}
+.atlas-throughput-fill { display: block; height: .7rem; background: var(--teal); }
+.atlas-throughput-fill--earlier { width: 42.5%; }
+.atlas-throughput-fill--new { width: 90%; background: var(--petrol); }
+.atlas-throughput-scale {
+  display: flex;
+  justify-content: space-between;
+  color: #315956;
+  font: .75rem var(--mono);
+}
 .atlas-rule { grid-area: rule; height: 3px; margin-top: .5rem; background: var(--salmon); transform-origin: left; }
 .atlas-evidence { grid-area: evidence; margin-top: .7rem; }
 .atlas-findings { list-style: none; margin: .6rem 0 0; padding: 0; }
 .atlas-findings li { padding: 0 0 1.2rem 1rem; border-inline-start: 3px solid var(--teal); }
 .atlas-findings li:last-child { padding-bottom: 0; }
-.atlas-findings strong { display: block; font-size: 1.16rem; letter-spacing: -.02em; }
+.atlas-findings li > strong { display: block; font-size: 1.16rem; letter-spacing: -.02em; }
 .atlas-findings p { margin-block: .35rem .45rem; }
 .atlas-findings a, .atlas-also a, .atlas-gap a, .atlas-actions a, .related a { color: var(--petrol); font: 500 .82rem var(--mono); text-transform: none; }
 .atlas-findings a:hover, .atlas-also a:hover, .atlas-gap a:hover, .atlas-actions a:hover, .related a:hover { color: #275955; }
@@ -107,8 +123,13 @@
 .atlas-panel.is-entering .step-2 { --atlas-delay: 90ms; }
 .atlas-panel.is-entering .step-3 { --atlas-delay: 180ms; }
 .atlas-panel.is-entering .atlas-rule { animation: atlas-rule 420ms cubic-bezier(.2,.7,.2,1) both; animation-delay: 60ms; }
+.atlas-panel.is-entering .atlas-throughput-fill {
+  animation: atlas-throughput-sweep 600ms cubic-bezier(.2,.75,.15,1) 100ms both;
+}
+.atlas-panel.is-entering .atlas-throughput-fill--new { animation-delay: 220ms; }
 @keyframes atlas-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @keyframes atlas-rule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes atlas-throughput-sweep { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 .related {
   border-top: 1px solid var(--rule);
   margin-top: 2.8rem;

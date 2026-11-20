@@ -35,29 +35,23 @@
     <header class="page-head page-head--atlas">
       <p class="eyebrow"><a href="/workshop/">The Workshop</a></p>
       <h1>Innovation Atlas</h1>
-      <p class="atlas-question">Can this support a decision today?</p>
-      <p>Choose a topic. In about 30 seconds you will see what has been demonstrated, what would change the verdict, and the source behind each claim.</p>
+      <p>See what cultivated meat and warehouse robots can do today, what still needs testing, and where the numbers come from.</p>
       <p class="eyebrow">Evidence through 18 November 2026</p>
       <a class="text-link" href="#atlas-tool">Try the evidence tool <span aria-hidden="true">↓</span></a>
-      <p class="field-note" aria-hidden="true"><span>NC-003 / Field notes</span><span class="plus">+</span></p>
     </header>
 
     <section class="paper section project-content" id="atlas-tool" aria-labelledby="atlas-question-title">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">One question, two topics</p>
-          <h2 class="section-title" id="atlas-question-title">What the evidence shows</h2>
-          <p class="intro">Switch topics to compare the answer, the published evidence and the gap that still matters.</p>
+          <h2 class="section-title" id="atlas-question-title">Choose a technology</h2>
         </div>
 
         <div class="atlas-switcher" role="tablist" aria-label="Choose a topic">
           <button class="atlas-tab is-selected" type="button" role="tab" id="tab-meat" aria-controls="panel-meat" aria-selected="true" data-tab="meat">
-            <span class="eyebrow">Topic 01</span>
             <strong>Cultivated meat</strong>
             <span class="atlas-tab-note">Small launches, no published scale</span>
           </button>
           <button class="atlas-tab" type="button" role="tab" id="tab-robotics" aria-controls="panel-robotics" aria-selected="false" tabindex="-1" data-tab="robotics">
-            <span class="eyebrow">Topic 02</span>
             <strong>Warehouse automation</strong>
             <span class="atlas-tab-note">One reported case, no audit</span>
           </button>
@@ -67,8 +61,8 @@
           <article class="atlas-panel is-active" id="panel-meat" role="tabpanel" aria-labelledby="tab-meat" data-panel="meat">
             <div class="atlas-verdict atlas-reveal step-1">
               <p class="eyebrow">The verdict</p>
-              <h3>Small launches are real. Everyday availability is not.</h3>
-              <p class="atlas-answer">Yes — small launches are real. The FDA has completed pre-market consultations for specific cultivated products, and Vow’s cultivated quail is served in restaurants in Australia and Singapore. Nobody has published repeat production volume and price for the same product, which is what everyday availability would require.</p>
+              <h3>Cultivated meat has reached restaurant menus.</h3>
+              <p class="atlas-answer">Vow’s cultivated quail is served in restaurants in Australia and Singapore. The FDA has completed consultations for specific products. Production costs at steady commercial volumes are still uncertain in the sources below.</p>
             </div>
             <div class="atlas-rule" aria-hidden="true"></div>
             <div class="atlas-evidence atlas-reveal step-2">
@@ -89,8 +83,20 @@
           <article class="atlas-panel" id="panel-robotics" role="tabpanel" aria-labelledby="tab-robotics" data-panel="robotics">
             <div class="atlas-verdict atlas-reveal step-1">
               <p class="eyebrow">The verdict</p>
-              <h3>Factories: yes. Warehouse picking: one reported case, no independent proof.</h3>
-              <p class="atlas-answer">The IFR counted about five million industrial robots operating in factories in 2025. For mixed-item picking in a working warehouse, site conditions, human interventions and integration cost still decide the economics. One named operation has published figures — but they are vendor-reported observations, not an audit.</p>
+              <h3>Fleet Feet reported picking more at its new warehouse.</h3>
+              <figure class="atlas-throughput">
+                <figcaption>Units per hour reported by Fleet Feet and its vendors</figcaption>
+                <div class="atlas-throughput-row">
+                  <span>Earlier facility</span><strong>85</strong>
+                  <div class="atlas-throughput-track" aria-hidden="true"><span class="atlas-throughput-fill atlas-throughput-fill--earlier"></span></div>
+                </div>
+                <div class="atlas-throughput-row">
+                  <span>New facility</span><strong>180</strong>
+                  <div class="atlas-throughput-track" aria-hidden="true"><span class="atlas-throughput-fill atlas-throughput-fill--new"></span></div>
+                </div>
+                <div class="atlas-throughput-scale" aria-hidden="true"><span>0</span><span>200 units/hour</span></div>
+              </figure>
+              <p class="atlas-answer">Fleet Feet moved to a new facility and changed its software and robots at the same time. The robots’ share of the gain is unknown.</p>
             </div>
             <div class="atlas-rule" aria-hidden="true"></div>
             <div class="atlas-evidence atlas-reveal step-2">

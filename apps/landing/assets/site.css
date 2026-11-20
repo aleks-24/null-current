@@ -167,7 +167,7 @@ a:hover .arrow, a:focus-visible .arrow { transform: translate(2px, -2px); }
   position: absolute;
   z-index: -1;
   inset: 0 0 0 auto;
-  width: min(72%, 820px);
+  width: min(72%, 740px);
   background: url("brand-crest.jpg") right top / 100% auto no-repeat;
   mask-image: linear-gradient(90deg, transparent, #000 32%), linear-gradient(0deg, transparent 3%, #000 28%);
   mask-composite: intersect;
@@ -242,14 +242,6 @@ a:hover .arrow, a:focus-visible .arrow { transform: translate(2px, -2px); }
   background: var(--petrol);
   border-top: 2px solid var(--salmon);
 }
-.band::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: url("marble.jpg") 82% 40% / 170% auto no-repeat;
-  opacity: .26;
-}
 .band-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem 4rem; align-items: end; }
 .band-grid p:not(.status) { max-width: 48ch; color: #ede9ded9; }
 .band .status { margin-top: 1.2rem; font: 500 .78rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--salmon); }
@@ -269,16 +261,14 @@ a:hover .arrow, a:focus-visible .arrow { transform: translate(2px, -2px); }
 .page-head::before {
   content: "";
   position: absolute;
-  z-index: -2;
-  inset: 0;
-  background: url("marble.jpg") 62% 64% / 150% auto no-repeat;
-}
-.page-head::after {
-  content: "";
-  position: absolute;
   z-index: -1;
-  inset: 0;
-  background: linear-gradient(90deg, rgb(14 47 46 / 96%) 0 42%, rgb(14 47 46 / 84%) 60%, rgb(14 47 46 / 45%) 84%, rgb(14 47 46 / 70%) 100%);
+  inset: -15% -16rem auto auto;
+  width: min(70vw, 56rem);
+  aspect-ratio: 2 / 1;
+  border: 1px solid rgb(164 198 188 / 23%);
+  border-radius: 50%;
+  background: #16413f;
+  transform: rotate(-24deg);
 }
 .page-head h1 {
   margin-top: .7rem;
@@ -293,11 +283,9 @@ a:hover .arrow, a:focus-visible .arrow { transform: translate(2px, -2px); }
 .page-head .eyebrow a { text-decoration: none; }
 .page-head .eyebrow a:hover { text-decoration: underline; }
 .page-head .text-link { margin-top: 1rem; }
-.page-head--atlas::before { background-position: 18% 30%; }
-.page-head--forecast::before { background-position: 40% 55%; }
-.page-head--deployment::before { background-position: 82% 40%; }
-.page-head--policy::before { background-position: 58% 22%; }
 .index-head { min-height: clamp(15rem, 24vw, 21rem); display: grid; align-content: center; }
+.index-head .actions { align-items: center; }
+.index-head .actions .text-link { margin-top: 0; }
 .index-head::before { background-position: 62% 64%; }
 .index-head .field-note { right: var(--inset); bottom: 1.5rem; }
 
@@ -327,14 +315,13 @@ footer { background: var(--petrol); border-top: 1px solid var(--light-rule); }
 .lower-link { margin-top: 1.6rem; }
 
 @media (max-width: 52rem) {
-  .cover::before { width: min(78%, 820px); opacity: .85; }
+  .cover::before { width: min(78%, 740px); opacity: .85; }
   .display-title { font-size: clamp(3.9rem, 11vw, 7rem); }
   .band-grid { grid-template-columns: 1fr; gap: 1.2rem; }
   .project-row { grid-template-columns: 1fr auto; gap: .4rem .9rem; }
   .project-row :is(h3, p) { grid-column: 1; }
   .project-arrow { grid-column: 2; grid-row: 2; }
-  .page-head::before { background-size: 190% auto; }
-  .page-head::after { background: linear-gradient(180deg, rgb(14 47 46 / 94%) 0 62%, rgb(14 47 46 / 78%) 100%); }
+  .page-head::before { opacity: .6; }
 }
 @media (max-width: 36rem) {
   .site-header, .footer-inner { min-height: 3.85rem; gap: .5rem; }
@@ -364,11 +351,11 @@ footer { background: var(--petrol); border-top: 1px solid var(--light-rule); }
   .field-note { right: var(--inset); bottom: 1.2rem; font-size: .62rem; }
   .commitments li { grid-template-columns: 2.5rem 1fr; gap: .4rem 1rem; }
   .page-head h1 { font-size: clamp(2.5rem, 11vw, 4rem); }
-  .page-head::before { background-size: 240% auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: .01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
     scroll-behavior: auto !important;
