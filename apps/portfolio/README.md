@@ -1,0 +1,33 @@
+# Null Current consumer portfolio
+
+Build and serve the studio and five product previews with Python 3.10 or later.
+
+```sh
+python apps/portfolio/build.py --out state/portfolio-preview
+python -m http.server 8765 --bind 127.0.0.1 --directory state/portfolio-preview
+```
+
+Open [the portfolio preview](http://127.0.0.1:8765/). Use a fresh output directory for each build. Preview output excludes a sitemap and asks crawlers to stay out. For the approved public host, build with `--origin https://studio.nullcurrent.com` and publish only that output directory. There is no app server, secret, account, or frontend package to install.
+
+## Launch handoff
+
+The founder asked for all five to be live this week and to hand off execution to Paperclip. Target Sunday, 29 November 2026, Europe/Amsterdam. CEO owns the launch. Builder owns the code and deployment, Independent Reviewer owns the release verdict, Explorer owns sourcing and partner diligence, Marketing owns search and launch measurement, Architect owns cost and hosting checks, and Soul can raise trust or scope concerns with the founder. Put the result and any blockers in the existing weekly CEO update.
+
+| Release | Working slice | Next check |
+| --- | --- | --- |
+| AFTERMARKET | Dutch refurbished chair shortlist, new baseline, variant-level prices, inspection guides and comparison links | Compare the shortlist against retailer filters and [Bureaustoelkeuze](https://bureaustoelkeuze.nl/gidsen/bureaustoel-herman-miller/). Verify exact variants and asking prices before release. Add a second retailer when its exact variants can be matched. [Observed buyer question](https://www.reddit.com/r/OfficeChairs/comments/1f70qma) |
+| SKILLTREE | Espresso practice branches, local progress and a share link | Test whether a beginner can repeat a shot and choose a next exercise. Compare against [HomeBaristaMods’ learning path](https://homebaristamods.com/espresso-skills/) and [a first-setup discussion](https://www.reddit.com/r/espresso/comments/psazzc). |
+| UPGRADE | Measure a monitor bottleneck, try a free rearrangement, screen a quoted arm for fit and budget | Test with measured setups against [CompareMyDesk](https://tools.comparemydesk.com/) and [the OSHA monitor reference](https://www.osha.gov/etools/computer-workstations/components/monitors/). Keep arms conditional on measured reach, manufacturer load limits and mount fit. |
+| ODDLY USEFUL | Three product pages, problem filters, random discovery, local saves, dated editorial pick and a draft download | Test whether buyers recognize the problems and understand fit limits. Compare with [Cool Tools](https://kk.org/cooltools/). Public intake and a weekly publishing process still need an owner and approval. |
+| WORTH IT? | Cost per year, two visual bars and a seat-depth requirement using the same chair catalog | Verify the manual arithmetic and see whether the result changes a purchase decision. Compare against existing [chair buying guidance](https://www.ikea.com/nl/nl/cat/bureaustoelen-20652/). |
+
+The names are working titles. HomeBaristaMods and existing brands are substitutes or collision leads wherever relevant. Check confusingly similar marks in [TMview](https://www.tmdn.org/tmview/advancedSearch.html), search local-language results, and check domains before choosing permanent names. The proposed `studio.nullcurrent.com` was absent from the Cloudflare zone DNS and Workers domains at inspection. The apex and `www` already have DNS records. Use the new studio hostname for the candidate, preserving the private Workshop, Office, mail and existing DNS. The five sites have separate routes on that origin and share the catalog.
+
+## Release checks
+
+1. Review the price snapshots, source rights, presentation and copy. Publish sourced factual fields. Get permission before reusing feeds, product photography, test data or descriptions. Original launch prices, depreciation curves, failure rates and retail coverage are open fields.
+2. Deploy the static directory with [Cloudflare Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/) or the existing approved static hosting workflow. Static assets have free, unlimited requests. The current slice needs no script invocation, D1, R2 or scheduled jobs. Evaluate D1 for moderated submissions and price history when editing outgrows Git. Evaluate R2 and scheduled refresh only when licensed files or feeds warrant them. Keep the free-only budget. [Cloudflare static asset billing](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/)
+3. Cloudflare’s connection could list the zone and start an asset upload session. The connector’s upload returned HTTP 401 because the second request needs the session JWT as its bearer credential. Use an authorized Cloudflare upload path. The [direct upload protocol](https://developers.cloudflare.com/workers/static-assets/direct-upload/) documents the handoff between the short-lived upload token and account authorization. Keep tokens in approved secret storage. The founder will be back in about a week and can connect any access still required.
+4. Test all six HTTPS entry points, product deep links, sitemap, canonical URLs, missing routes, and local state on mobile and desktop. Confirm Office still redirects unauthenticated visitors to Cloudflare Access. Get the independent verdict for the deployed revision. Record the live links and verified results in Paperclip.
+5. Price history, stock feeds, affiliate routing, event collection and public submissions are absent from this slice. Bol lists a five-day cookie and a €50 payout threshold. eBay publishes rates by market and category. Compare approved publisher terms, chair-specific rates, returns, attribution, geography and feed rights before adding links. Ask whether specialist refurbishers accept comparison publishers and use the [existing Paperclip research](https://office.nullcurrent.com/NUL/issues/NUL-66). [Bol terms](https://affiliate.bol.com/nl/algemene-voorwaarden/) · [Bol cookie FAQ](https://affiliate.bol.com/nl/nieuws/faq-nieuw-commissiemodel/) · [eBay rate card](https://partnernetwork.ebay.com/our-program/rate-card)
+6. Establish a baseline once the launch is verified. Measure qualified sessions, shortlist/comparison completions, retailer outbound share, organic and assistant referrals, repeat use, settled affiliate revenue per 1,000 visits, cash costs, maintenance minutes, source freshness, accessibility and performance. Record unknown when evidence is absent. Review the first 30 days with CEO and retain or revise each offer based on use and data upkeep. Review privacy, affiliate disclosure and submissions handling before enabling collection.
