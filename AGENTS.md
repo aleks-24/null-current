@@ -1,7 +1,7 @@
 # Working on Null Current
 
-- Prefer built-in Docker Compose features and the smallest change that solves the problem. Reuse existing code. Keep docs short and show commands people actually run.
-- Keep Office behind Cloudflare Access with a founder-only policy and origin token validation. Bind recovery ports to loopback and keep PostgreSQL private. Keep credentials, mail, and backups out of Git and logs.
-- Keep the default deployment free of usage-based services. Ask before adding a paid plan, enabling overages, or connecting billed API credentials. The mail worker is opt-in, with automatic replies off by default.
-- Pin images. Review and test updates before deploying. Use `ops/up.sh` to start Office and keep encrypted recovery data portable to a clean Linux Docker host.
-- Check affected paths before shipping. For deployment changes, verify startup, local health, and the Cloudflare sign-in gate. Test recovery with an isolated deployment when changing the backup format.
+- Build useful, affordable software for real decisions. The founder owns the company and makes final decisions.
+- GPT Sol owns the brief, review, tests, and release. OpenCode handles bounded work in a separate task checkout.
+- Read docs/design.md, docs/findings.md, and docs/operations.md when relevant. Keep changes small and preserve existing behavior.
+- Keep credentials and personal data out of Git, prompts, and logs. Ask before paid plans, overages, billed credentials, or public releases.
+- Verify the actual visitor journey, accessibility, responsive layout, and claims before release. Record assumptions and source dates.

@@ -1,0 +1,100 @@
+{
+  "market": "NL",
+  "currency": "EUR",
+  "reviewed": "2026-11-26",
+  "products": [
+    {
+      "id": "ahrend-2020-verta",
+      "brand": "Ahrend",
+      "name": "2020 Verta",
+      "category": "office-chair",
+      "condition": "refurbished",
+      "use": ["seat-depth", "mesh"],
+      "summary": "A mesh-back office chair with a sliding seat and a lower observed price than the Leap.",
+      "specs": {"back": "Mesh", "seatDepth": "Adjustable", "arms": "Confirm options with the seller", "warranty": "Check this listing’s written terms"},
+      "inspection": "Slide the seat through its full range and lock it in place. Check that both arms lock at matching heights and the lumbar pad is present.",
+      "maintenance": "Ask which fabric, castors and gas lift were replaced and whether the refurbisher can service this exact variant.",
+      "alternative": "ikea-markus",
+      "sources": [{"title": "Ahrend 2020 collection", "url": "https://www.ahrend.com/en/products/office-seating/ahrend-2020-collection/"}],
+      "offers": [{"retailer": "Offeco", "variant": "2020 Verta Black SW10133", "cents": 36300, "date": "2026-11-26", "url": "https://offeco.nl/en/ahrend-2020-verta-black-sw10133/"}]
+    },
+    {
+      "id": "herman-miller-aeron-classic",
+      "brand": "Herman Miller",
+      "name": "Aeron Classic",
+      "category": "office-chair",
+      "condition": "refurbished",
+      "use": ["mesh"],
+      "summary": "A suspended mesh seat in fixed shell sizes. Try the actual size before paying for the name.",
+      "specs": {"back": "Mesh", "seatDepth": "Fixed by shell size", "arms": "Adjustments vary by configuration", "warranty": "Check this listing’s written terms"},
+      "inspection": "Check the shell size and the underside label. Look for broken strands or tears at the rim and check the tilt limiter and lumbar hardware on the actual unit.",
+      "maintenance": "Use the Classic maintenance guide. Ask the seller about replacement mesh assemblies for the exact size and version.",
+      "alternative": "ikea-markus",
+      "sources": [{"title": "Classic Aeron adjustment guide", "url": "https://www.hermanmiller.com/fr_fr/content/dam/hermanmiller/documents/user_information/classic_aeron_chairs_adjustment_guide.pdf"}, {"title": "Classic Aeron care and maintenance", "url": "https://www.hermanmiller.com/de_de/content/dam/hermanmiller/documents/materials/reference_info/care_classic_aeron.pdf"}],
+      "offers": [{"retailer": "Offeco", "variant": "Aeron Graphite HM-01, check size and options", "cents": 57475, "date": "2026-11-26", "url": "https://offeco.nl/herman-miller-aeron-graphite-hm-01/"}]
+    },
+    {
+      "id": "steelcase-leap-v2",
+      "brand": "Steelcase",
+      "name": "Leap V2",
+      "category": "office-chair",
+      "condition": "refurbished",
+      "use": ["seat-depth", "upholstered"],
+      "summary": "An upholstered chair with a sliding seat, adjustable back tension and a higher observed price.",
+      "specs": {"back": "Upholstered", "seatDepth": "Adjustable", "arms": "Check range and condition on the unit", "warranty": "Check this listing’s written terms"},
+      "inspection": "Check that the seat locks throughout its travel, the cylinder holds height under load and the back-tension controls work. Inspect the seat foam and arm pads.",
+      "maintenance": "Ask the refurbisher what it replaced and what parts it will service if a cylinder, pad or control fails.",
+      "alternative": "ikea-markus",
+      "sources": [{"title": "Steelcase Leap product information", "url": "https://eu.steelcase.com/collections/office-chairs/products/leap"}],
+      "offers": [{"retailer": "Offeco", "variant": "Leap V2 Black S-04", "cents": 66550, "date": "2026-11-26", "url": "https://offeco.nl/en/steelcase-leap-v2-black-s-04/"}]
+    },
+    {
+      "id": "ikea-markus",
+      "brand": "IKEA",
+      "name": "MARKUS",
+      "category": "office-chair",
+      "condition": "new",
+      "use": ["mesh"],
+      "summary": "A new mesh-back baseline with a 47 cm seat depth and fewer fit adjustments.",
+      "specs": {"back": "Mesh", "seatDepth": "Fixed, 47 cm", "arms": "Fixed", "warranty": "10-year guarantee, see IKEA terms"},
+      "inspection": "Try the fixed seat and check that the armrests clear your desk. Return terms matter if you cannot try the chair before buying.",
+      "maintenance": "Check IKEA’s guarantee and ask whether the part you need is available for this article number.",
+      "alternative": "ahrend-2020-verta",
+      "sources": [{"title": "IKEA MARKUS specifications and guarantee", "url": "https://www.ikea.com/nl/en/p/markus-office-chair-vissle-dark-grey-70261150/"}],
+      "offers": [{"retailer": "IKEA Netherlands", "variant": "MARKUS Vissle dark grey 702.611.50", "cents": 15900, "date": "2026-11-26", "url": "https://www.ikea.com/nl/en/p/markus-office-chair-vissle-dark-grey-70261150/"}]
+    },
+    {
+      "id": "twingrip",
+      "brand": "Knipex",
+      "name": "TwinGrip pliers",
+      "category": "discovery",
+      "problem": "Stuck fasteners",
+      "summary": "Front-facing teeth can grab the outside of an exposed screw head after the drive has rounded out.",
+      "benefit": "Useful when the head stands proud and there is room to grip it. For a screw flush with the surface, look for an extractor or ask a repair shop.",
+      "alternativeText": "Try a regular pair of locking pliers if there is enough room at the sides.",
+      "sources": [{"title": "Knipex TwinGrip product information", "url": "https://www.knipex.com/knipex-twingrip-front-and-side-gripping-pliers?sku=&v="}, {"title": "Dutch retailer listing", "url": "https://www.klium.nl/en/knipex-twingrip-c103692"}]
+    },
+    {
+      "id": "tubshroom",
+      "brand": "TubShroom",
+      "name": "In-drain hair catcher",
+      "category": "discovery",
+      "problem": "Clogged drains",
+      "summary": "An insert lets hair wrap around a removable stem so you can lift it out when cleaning the bath.",
+      "benefit": "Useful in a compatible open bath drain. Measure the opening and check the stopper type before ordering.",
+      "alternativeText": "A low-cost mesh screen over the drain may be enough when there is room for it to sit flat.",
+      "sources": [{"title": "TubShroom models and fitting guidance", "url": "https://www.tubshroom.com/collections/shop-tubshroom"}]
+    },
+    {
+      "id": "trixig",
+      "brand": "IKEA",
+      "name": "TRIXIG floor protectors",
+      "category": "discovery",
+      "problem": "Scratched floors",
+      "summary": "A rivet holds the felt pad to a furniture leg where an adhesive pad might keep peeling off.",
+      "benefit": "Useful for compatible wooden legs on hard floors. Choose an adhesive pad for a leg you cannot or do not want to puncture.",
+      "alternativeText": "Start with clean, correctly sized adhesive felt if the furniture is moved lightly.",
+      "sources": [{"title": "IKEA TRIXIG product and fitting information", "url": "https://www.ikea.com/nl/en/p/trixig-floor-protectors-with-rivet-white-20573168/"}]
+    }
+  ]
+}
