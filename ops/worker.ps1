@@ -65,7 +65,8 @@ $stderr = Join-Path $job 'error.txt'
 $shell = (Get-Process -Id $PID).Path
 $process = Start-Process -FilePath $shell -ArgumentList @('-NoProfile', '-File', ('"' + $runnerPath + '"'), '-Executable', ('"' + $binaryPath + '"'), '-Directory', ('"' + $checkout + '"'), '-EncodedPrompt', $encodedPrompt, '-ConfigPath', ('"' + $configPath + '"')) -WindowStyle Hidden -RedirectStandardOutput $stdout -RedirectStandardError $stderr -PassThru
 if (!$process.WaitForExit(900000)) {
-    Stop-Process -Id $process.Id -Force
+    $process.Kill($true)
+    $process.WaitForExit()
     throw "Worker timed out. Inspect the preserved checkout at $checkout"
 }
 $process.Refresh()

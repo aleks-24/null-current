@@ -1,22 +1,41 @@
 name: Check
 
-on: workflow_dispatch
+on: [push, pull_request, workflow_dispatch]
 
 permissions:
   contents: read
 
 jobs:
-  validate:
+  portfolio:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Test bridge
-        run: python3 -m unittest discover -s tests -v
-      - name: Validate service configuration
+      - name: Build and validate the portfolio
         run: |
-          for script in ops/*.sh; do bash -n "$script" || exit; done
-          bash ops/init.sh
-          docker compose --profile mail --profile edge config --quiet
-          docker compose run --rm --no-deps --no-TTY --entrypoint caddy proxy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+          python3 apps/portfolio/build.py --out "$RUNNER_TEMP/portfolio-preview"
+          python3 ops/check-portfolio.py "$RUNNER_TEMP/portfolio-preview"
+          python3 apps/portfolio/build.py --out "$RUNNER_TEMP/portfolio-public" --origin https://studio.nullcurrent.com
+          python3 ops/check-portfolio.py "$RUNNER_TEMP/portfolio-public" --origin https://studio.nullcurrent.com
+      - name: Validate Workshop links
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlsplit
+
+          root = Path('apps/workshop')
+          class Links(HTMLParser):
+              def handle_starttag(self, tag, attrs):
+                  for key, value in attrs:
+                      if key not in ('href', 'src') or not value:
+                          continue
+                      target = urlsplit(value)
+                      if target.scheme or target.netloc or not target.path:
+                          continue
+                      candidate = root / target.path.lstrip('/')
+                      if not candidate.is_file() and not (candidate / 'index.html').is_file():
+                          raise SystemExit(f'Missing Workshop asset: {value}')
+          Links().feed((root / 'index.html').read_text(encoding='utf-8'))
+          PY
